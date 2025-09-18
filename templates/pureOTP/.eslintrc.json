@@ -1,0 +1,30 @@
+{
+  "parser": "babel-eslint",
+  "env": { "es6": true }, 
+  "parserOptions": {
+    "ecmaVersion": 2017,
+    "allowImportExportEverywhere": true,
+    "sourceType": "module"
+    
+    ,
+    "ecmaFeatures": {
+      "jsx": true
+    }
+    
+  },
+  "extends": [
+    "plugin:prettier/recommended"
+    
+    ,
+    "plugin:jsx-a11y/recommended"
+    
+  ],
+  "plugins":[
+    "import",
+    "prettier"
+    
+    ,
+    "jsx-a11y"
+    
+  ]
+}

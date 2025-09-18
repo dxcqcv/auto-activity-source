@@ -1,0 +1,313 @@
+
+
+综合业务对账平台架构评审文档
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+壹钱包 技术中心
+
+文档版本
+版本号	作者	修订原因	日期
+0.1	焦玉阳	初稿	2017.03.09
+			
+			
+			
+
+
+
+?
+目录
+1.	概述	5
+1.1.	项目背景	5
+1.2.	文档目的	5
+1.3.	阅读对象	5
+1.4.	名词定义	5
+1.5.	参考文档	7
+2.	用例分析与流程设计	7
+2.1.	总体逻辑	7
+2.2.	用例分析与关键用例流程设计	8
+2.2.1.	功能点列表	8
+2.2.2.	业务主流程设计	9
+3.	现有系统影响	10
+3.1.	系统变更清单	10
+3.2.	接口清单	11
+3.2.1.	收单给CBR的接口	11
+3.2.2.	UTPP给CBR的接口	12
+3.2.3.	CBR给CSTC的接口	16
+3.2.4.	CSTC回执CBR的接口	18
+4.	非功能需求分析	19
+4.1.	资损风险分析	19
+4.2.	安全风险分析	19
+4.3.	性能（容量）分析	19
+4.4.	并发访问控制分析	19
+5.	附录	20
+5.1.	来源信息变量定义规范	20
+
+
+
+?
+1.	概述
+1.1.	项目背景
+建立综合业务账平台，目标实现业务系统与交易核心系统间数据的一致性，为清结算系统、B门户等提供安全、准确、完整的数据的来源，并配套建立对账差异处理平台。
+1.2.	文档目的
+本文档的主要目的是，基于项目产品需求，识别本项目范围内相关业务/交易系统（以下统简称为“系统”）开发、数据配置变更的需求范围和用例流程，用于指导后续技术开发、测试、联调工作。同时，文档中描述的概念、定义也可作为相关部门人员之间沟通的基础性文档。
+1.3.	阅读对象
+壹钱包技术中心开发、测试、其他相关人员。
+1.4.	名词定义
+名词	定义
+业务系统	本文业务系统特指是UTPP的直接上游系统。(本案特指BAPS)
+UTPP	交易核心。
+CBR	综合业务对账平台Comprehensive business reconciliation
+CSTC	商户结算系统
+BAPS	基础收单（支付接入）
+业务系统编号	每个业务系统唯一编号
+收单：025
+交易核心：006
+商户订单号	外部商户的订单号
+应用订单号	业务系统内部订单号
+业务订单号	业务单的ID，B开头的
+交易核心流水号	交易单的ID，以I或者O开头的
+业务场景	100040010000	普通线上收单
+
+交易类型	62	即时消费
+38	商户退款
+
+业务类型	0141	寿险主账户
+	
+
+业务渠道	M	手机
+W	网页
+P	POS机
+B	后台系统
+
+账户类型	03	待结算户
+05	现金户
+07	代发户
+
+
+
+1.5.	参考文档
+参考文档
+【会议纪要】 交易对账项目评审会，2017/1/20 (周五) 15:36，黄丽萍
+收单内部项目
+李晓东： 综合业务对账平台项目启动PPT.pptx
+李晓东：《综合业务对账平台V1.1.docx》
+
+2.	用例分析与流程设计
+2.1.	总体逻辑
+ 
+
+2.2.	用例分析与关键用例流程设计
+2.2.1.	功能点列表
+功能分类	功能点	备注
+数据预处理	数据接收幂等控制	
+	交易核心流水接收	q_cstc_mtxn_commit
+	收单系统流水接收	q_baps_mtxn_commit
+	收单补单查询	
+	对账组缓存查询&适配	
+	不核对数据转发结算	q_cstc_request_forward
+对账系统建设	对账组维护	
+	对账规则维护	
+	对账任务维护	
+	对账主体功能	
+对账后处理	对平结果推送结算	
+	接收结算后结果	
+差错处理	差错查询	
+	差错明细作废	
+查询接口	对账组配置查询	
+	对账规则维护	
+商户结算改造	结算落单适配多系统改造	
+	结算成功后推送CBR	
+其他需求	商户结算模板修改	试点商户结算时间推后至凌晨2点
+2.2.2.	业务主流程设计
+2.2.2.1.	流水同步
+ 
+2.2.2.2.	业务流水同步
+收单系统通过MQ的方式给CBR推送交易成功的明细，q名为q_baps_mtxn_commit
+接口文档见3.2.1
+2.2.2.3.	交易流水同步
+交易核心通过MQ的方式给CBR推送交易成功的明细，q名为q_cstc_mtxn_commit
+CBR只处理本次实验的部分数据，其他通过新q转发给CSTC,q名为q_cstc_request_forward
+接口文档见3.2.2
+2.2.2.4.	核对完后推送结算
+CBR比对后的数据通过dubbo给cstc，cstc落地成功就应答，然后转异步处理落单。CBR具备重复推送能力，CSTC做好幂等控制。
+2.2.2.5.	结算后回执CBR
+商户结算对于已结算交易，按自然日生成一个批量文件次日2:00前放在NAS；
+	/nfsc/pafb_cstc_id187294_vol1/receiptcbr
+综合业务对账平台接收到结算的通知后获取已结算文件。
+综合业务对账平台解析完数据后更新交易状态为“已结算”，并保存结算时间、结算单ID、结算批次号。
+3.	现有系统影响
+3.1.	系统变更清单
+序号	域/子系统	功能点/变更点
+1	baps	白名单设置
+2		推送交易成功的数据给cbr
+3		停止账后结算的文件推送
+4	cstc	接收cbr的转发消息
+5		接收cbr的新数据来源
+6		结算后回执给cbr
+
+3.2.	接口清单
+3.2.1.	收单给CBR的接口
+名称	字段	是否必须	字段类型	备注
+业务系统编号	sysId	Y	string(4)	Baps：025
+商户订单号	merchentOrderId	Y	string	外部商户的订单号
+应用订单号	appOrderId	Y	string	业务系统内部订单号
+业务订单号	serviceOrderId	Y	string(32)	业务单的ID，B开头的
+交易核心流水号	txnId	Y	string(32)	交易单的ID，以I或者O开头的
+交易创建时间	transBeginTime	Y	string	格式：YYYYMMDDHH24MISS
+交易完成时间	transEndTime	Y	string	格式：YYYYMMDDHH24MISS
+支付完成时间	globeTime	Y	string	全局时间，格式：YYYYMMDDHH24MISS
+付款方ID	fromCustomerId	Y	string(16)	
+收款方ID	toCustomerId	Y	string(16)	
+场景码	productId	Y	string(12)	
+交易类型	txnType	Y	string(4)	涉及结算的交易类型：消费、退款、预授权等
+交易金额	txnAmount	Y	BigDecimal	1元=1000000
+币种	currency	Y	string(4)	
+账户类型	accountType	N	string(2)	（商户）账户类型：03、05等
+商户会员号	customerId	Y	string(16)	
+渠道	channel	Y	string(2)	渠道：M(Mobile)、W(WEB)、P(POS)
+业务类型	businessType	N	string(4)	4位业务类型，用于区分同一个场景的细分业务
+业务描述	businessDesc	N	string	4位业务类型的中文说明
+业务保留域	extInfo	N	string(4000)	用于业务的保留信息，由业务系统和对账系统双方约定格式，预处理前置不处理透传给对账系统。建议为JSON可扩展格式。
+可存放以下信息：商品信息、业务补充信息、支付方式列表……
+其它特殊业务展示要素等
+
+3.2.2.	UTPP给CBR的接口
+名称	字段	是否必须	字段类型	备注
+版本号	version	N	String	版本号
+手续费是否
+被处理过	feeDoneFlag	Y	String	Y：已经计算过手续费
+N：没有计算过手续费
+业务系统编号	srcSystem	Y	String	　006 交易核心
+交易核心流水号	txnId	Y	String	　
+交易金额	txnAmount	Y	BigDecimal	　
+交易码/凭证类型	txnCode	N	String	可空
+交易类型	txnType	Y	String	　
+业务场景	productId	N	String	　
+币种	currency	Y	String	　
+交易日期	txnDate	Y	String	　
+交易时间	txnTime	Y	String	　
+会员编号	customerId	Y	String	发生交易的商户对应的customerid
+商户编号	merchantId	Y	String	上述会员对应的商户号
+前段渠道编号	channelId	Y	String	M
+W
+P
+支付渠道编号	paymentOrgId	N	String	　
+确认支付标志	confirmFlag	N	String	空：没确认
+				S:确认成功
+				F:交易失败
+				PS：如果确认交易成功，但是没有带分账信息，那么交易将被都分给一个商户。
+交易结算日期	txnSettleDate	N	String	yyyyMMdd(交易所属结算日)
+原始交易	orgTxnNum	N	　	　
+　<list>	一笔交易至少一个
+会员编号	fromCustomerId	Y	String	　
+会员编号	toCustomerId	Y	String	　
+发起方账户类型	fromAccountType	Y	String	标识出款方账户
+接收方账户类型	toAccountType	Y	String	　
+交易金额	amount	Y	BigDecimal	　
+金额类型	amountType	Y	int	0：默认类型，1:费用类型
+				如果收支分离并且金额类型为费用类型，那么会对同一个商户的金额分别做合并计算
+　</list>　
+　<list>　	一笔交易至少一个
+金额	amount	Y	BigDecimal	　
+币种	currency	Y	String	　
+支付工具	payType	Y	String	　
+　</list>　
+附加字符串	attachData	N	String	以json方式组装的字符串
+{"srcAppId":"来源信息-商户应用ID ", "srcMerchantId":"来源信息-商户ID ", "srcProductId":"来源信息-接入产品ID ", "srcBusinessId":"来源信息-插件模块ID ", "cashierType":"收银台类型"}
+全局时间	payTime	Y	String	格式：YYYYMMDDHH24MMSS
+支付状态	payStatus	Y	String	06-处理中
+				10-成功
+商户订单	merchantOrderId	N	String	　
+业务订单	serviceOrderId	N	String	　
+应用订单	appOrderId	N	String	　
+3.2.3.	CBR给CSTC的接口
+名称	字段	是否必须	字段类型	备注
+版本号	version	N	String	版本号
+业务系统编号	srcSystem	Y	String	xxx cbr
+交易核心流水号	txnId	Y	String	　
+交易金额	txnAmount	Y	BigDecimal	　
+交易码/凭证类型	txnCode	N	String	可空
+交易类型	txnType	Y	String	　
+业务场景	productId	N	String	　
+币种	currency	Y	String	　
+交易日期	txnDate	Y	String	　
+交易时间	txnTime	Y	String	　
+会员编号	customerId	Y	String	发生交易的商户对应的customerid
+商户编号	merchantId	Y	String	上述会员对应的商户号
+商户账户类型	txnAcctType	Y	String	
+出入金方向	ioDirect	Y	String	I 入金
+O出金
+前段渠道编号	channelId	Y	String	M
+W
+P
+原始交易	orgTxnNum	N	　	　
+　<list>　	一笔交易至少一个
+金额	amount	Y	BigDecimal	　
+币种	currency	Y	String	　
+支付工具	payType	Y	String	　
+　</list>　
+附加字符串	attachData	N	String	以json方式组装的字符串
+{"srcAppId":"来源信息-商户应用ID ", "srcMerchantId":"来源信息-商户ID ", "srcProductId":"来源信息-接入产品ID ", "srcBusinessId":"来源信息-插件模块ID ", "cashierType":"收银台类型"}
+全局时间	payTime	Y	String	格式：YYYYMMDDHH24MMSS
+支付状态	payStatus	Y	String	06-处理中
+				10-成功
+商户订单	merchantOrderId	N	String	　
+业务订单	serviceOrderId	N	String	　
+应用订单	appOrderId	N	String	　
+
+3.2.4.	CSTC回执CBR的接口
+文件格式
+名称	字段	是否必须	字段类型	备注
+业务系统编号	srcSystem	Y	String	008 商户结算
+商户会员号	customerId	Y	String	
+交易核心流水号	txnId	Y	String	
+结算日期	settleDate	Y	String	结算截止日期
+结算批次号	statementBatchNo	Y	String	
+结算单id	statementId	Y	String	
+结算状态	settleStatus	Y	String	
+通知
+名称	字段	是否必须	字段类型	备注
+业务系统编号	srcSystem	Y	String	008 商户结算
+文件路径	fileList	Y	List	/nfsc/pafb_cstc_id187294_vol1/
+receiptcbr/20170313/0001-9999
+5w数据一个文件
+
+
+4.	非功能需求分析
+4.1.	资损风险分析
+序号	资损风险项	描述及应对措施
+1	出金核对不平	按照需求不平数据不可推送结算系统，如果该交易为退款等出金类交易，业务系统已经反馈给商户成功，交易不是成功状态，不会推送结算系统，这时极可能会把消费交易的待结算款结算给商户。
+（解决方案：utpp处理中的退款认为成功）
+2		
+4.2.	安全风险分析
+CBR不存储客户手机号、姓名、证件类型、证件号等敏感信息。
+系统部署在SF区,降低交易敏感信息泄露的可能性。
+4.3.	性能（容量）分析
+场景	日均值	日峰值
+收单交易	30W	50W
+UTPP	130W	200W
+
+4.4.	并发访问控制分析
+落单使用数据库幂等控制。
+5.	附录
+5.1.	来源信息变量定义规范
+商户订单号	外部商户的订单号
+应用订单号	业务系统内部订单号
+业务订单号	业务单的ID，B开头的
+交易核心流水号	交易单的ID，以I或者O开头的
+

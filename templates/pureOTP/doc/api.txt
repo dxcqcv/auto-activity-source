@@ -1,0 +1,67 @@
+1.
+/mtp-web/h5/refresh_img_code.json",
+in
+
+out
+名称类型描述备注必须版本
+captchaUrljava.lang.String图片验证码URL可选
+captchaIdjava.lang.String图片验证码的唯一标识可选
+resultCodejava.lang.String返回码 必须
+resultMsgjava.lang.String返回结果必须
+sessionIdjava.lang.String客户端与服务器端的通讯token可选
+traceNojava.lang.Stringtno可选
+
+2.
+mtp-web/h5/op_base_send_sms.json",
+in
+名称类型描述备注必须版本
+smsCodejava.lang.String短信码短信验证码，获取短信验证码无需传值可选
+captchaTokenjava.lang.String图片验证通过凭证图片验证通过后需带上返回的token去请求再次发送短信可选
+mpjava.lang.String手机号手机号可选
+businessIdjava.lang.String业务ID，将会通过这个自动查找对应的短信模板参考短信登陆业务id,短信登录：APPSMSDL2，注册会员：APPYHZDZC2，支万修改手机号:APPWLTXGSJH, MGM/万里通引流/积分联盟活动: H5JFLMLKQ,设置转账限额限次:H5ZZXEXCXG，C扫B绑定管理员：H5SYDCBDYQBSHGJ，C扫B修改管理员密码：H5SYDCXGZGMM，C扫B退货：H5SYDCSHTK可选20160825
+activityIdjava.lang.String活动ID可选
+devInfojava.lang.String设备信息可选
+extraInfojava.lang.String额外信息在修改手机号新手机号校验场景下需传人 check 
+C扫B退货时传入参数{'KEY1':'收银员姓名','KEY2':'收银员姓名','KEY3':'金额（单位为元）'}
+10户特殊提现传入参数{'KEY1':'金额（单位为元）'}可选20160526
+appIdjava.lang.String应用编号可选
+clientIdjava.lang.String移动终端的标识只用于数据分析，不影响业务运行。可选
+operationTypejava.lang.String操作类型可选
+sessionIdjava.lang.String会话标识可选
+
+out
+名称类型描述备注必须版本
+captchaUrljava.lang.String图片验证码URL当报错需要返回图片验证码时才返回可选
+captchaIdjava.lang.String图片验证码的唯一标识当报错需要返回图片验证码时才返回可选
+msgIdjava.lang.String短信发送凭证短信发送成功时返回,对于需验证msgId的接口可以为空, 不应根据其来判断短信是否正常发送，应根据接口返回码来判断短信是否成功发送可选
+resultCodejava.lang.String返回码 必须
+resultMsgjava.lang.String返回结果必须
+sessionIdjava.lang.String客户端与服务器端的通讯token可选
+traceNojava.lang.Stringtno可选
+
+3.
+/mtp-web/h5/cma_verify_img_code.json
+in
+名称类型描述备注必须版本
+captchaInputjava.lang.String图片验证码必须
+captchaIdjava.lang.String图片验证码的唯一标识必须
+mpjava.lang.String手机号手机号可选
+businessIdjava.lang.String业务ID，将会通过这个自动查找对应的短信模板参考相应的验证接口的businessId; http://badao.pinganfu.net/documents/167可选
+useTypejava.lang.Integer短信验证码用途：
+1 重置支付密码
+2 绑定银行卡
+3 风控方式重置支付密码
+4 重发交易二次认证短信码
+24 H5商业地产B扫C验证OTP可选20170413
+appIdjava.lang.String应用编号可选
+clientIdjava.lang.String移动终端的标识只用于数据分析，不影响业务运行。可选
+operationTypejava.lang.String操作类型可选
+sessionIdjava.lang.String会话标识可选
+
+out
+名称类型描述备注必须版本
+captchaTokenjava.lang.String图片验证通过凭证可选
+resultCodejava.lang.String返回码 必须
+resultMsgjava.lang.String返回结果必须
+sessionIdjava.lang.String客户端与服务器端的通讯token可选
+traceNojava.lang.Stringtno可选

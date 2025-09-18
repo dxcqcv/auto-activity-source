@@ -1,0 +1,80 @@
+1. /mtp-web/activity/info@m 查活动状态
+返回 YS 无为
+返回 YJ 提示,来晚了，活动已经结束啦～"
+返回 剩余其他的 提示 ,活动太火爆啦～稍后再试下吧！
+
+OTP
+2.mtp-web/h5/op_base_send_sms.json
+3. /mtp-web/h5/cma_verify_img_code.json
+4./mtp-web/h5/refresh_img_code
+
+注册
+5 "activity/sms/validate@m",
+      switch (validateResultCode) {
+        case "84101":
+        case "84106":
+        case "84107":
+        case "2001":
+          this.props.addToast("活动太火爆啦～稍后再试下吧！");
+          return;
+        case "84102":
+        case "84103":
+        case "84104":
+        case "84105":
+          this.props.addToast("你已经领取过奖励啦～");
+          return;
+        case "1044":
+          this.props.addToast("验证码错误，稍后再试下吧～");
+          return;
+      }
+      if (validateResultCode !== "1000") {
+        this.props.addToast(validateResultMsg);
+        return;
+      }
+风控
+6 "h5/op_query_anti_cheat_policy.json"
+      if (antiCheatStatus !== 200 || antiCheatResultCode !== "1000") {
+        this.props.addToast(antiCheatResultMsg);
+        return;
+      }
+资格
+7 "activity/info/draw_times@m", 
+
+      if (drawTimesResultCode !== "1000") {
+        this.props.addToast(drawTimesResultMsg);
+        return;
+      }
+      // check 1 or 0
+      const [{ availableRights }] = drawTimesActivityDrawTimesList;
+      if (availableRights < 1) {
+        this.props.addToast("你已经领过奖励啦～");
+        return;
+      }
+抽奖
+8 mtp-web/activity/mgm_draw@m
+      switch (mgmDrawResultCode) {
+        case "1022":
+        case "1024":
+        case "1505":
+        case "1506":
+        case "1509":
+        case "1510":
+        case "1521":
+        case "1522":
+          this.props.addToast("活动太火爆啦～稍后再试下吧！");
+          return;
+        case "1504":
+          this.props.addToast("你已经领取过奖励啦～");
+          return;
+        case "1520":
+          this.props.addToast("来晚了，活动已结束哦");
+          return;
+      }
+
+      if (mgmDrawResultCode !== "1000") {
+        this.props.addToast(mgmDrawResultMsg);
+        return;
+      }
+      if (mgmDrawResultCode === "1000") {
+        this.props.history.push("/result");
+      }

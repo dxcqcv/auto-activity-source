@@ -1,0 +1,517 @@
+@font-face {
+  font-family: 'MarkPro-Bold';
+  src: url('MarkPro-Bold.otf');
+}
+
+* {
+  margin:0;
+  padding:0;
+  font-family: PingFangSC-Regular, "Microsoft Yahei", Helvetica Neue, Roboto, SimHei, sans-serif;
+}
+body {
+  background: #173793;
+}
+.yiqianbao-page-content{
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.banner {
+  position: absolute;
+  top:0;
+  width: 7.5rem;
+  height: 5.6rem;
+  background: url('../i/headbg.png') no-repeat;
+  background-size: 7.5rem 5.6rem;
+  z-index: -1;
+}
+li {
+  list-style: none;
+}
+a {
+  text-decoration: none;
+}
+#app {
+  padding-bottom: 0.6rem;
+}
+.disableScroll {
+   overflow:hidden !important;
+   position: fixed;
+   top: 0;
+   left: 0;
+   bottom: 0;
+   right: 0;
+}
+.contentWrapper {
+  padding:0 .3rem;
+  moz-user-select: -moz-none;
+  -moz-user-select: none;
+  -o-user-select: none;
+  -khtml-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+.floatLeft {
+  float: left;
+}
+.floatRight {
+  float: right;
+}
+.clearFloat:after {
+  content: "";
+  width: 0;
+  height: 0;
+  clear: both;
+  display: block;
+}
+.clearFontSize {
+  font-size: 0;
+}
+.posAbsolute {
+  position: absolute;
+}
+#head {
+  moz-user-select: -moz-none;
+  -moz-user-select: none;
+  -o-user-select: none;
+  -khtml-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+// head part
+.headBg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+.subtitle {
+  padding: 1.1rem 0 0;
+  height: 1.52rem;
+  line-height: .86rem;
+  text-align: center;
+  font-family: PingFangSC-Semibold;
+  font-size: .76rem;
+  // font-weight: bold;
+  color: #FFFFFF;
+  letter-spacing: 0.048rem;
+  text-shadow: 0 0 0.16rem #FF4300;
+}
+.slogan {
+    position: absolute;
+    margin-top:0.2rem;
+    left: 50%;
+    width: 5.2rem;
+    height: .5rem;
+    background: url('../i/slogan.png') no-repeat;
+    background-size: 5.2rem 0.5rem;
+    transform: translate(-50%, 0);
+    -webkit-transform: translate(-50%, 0);
+}
+.logo {
+  width: 1.8rem;
+  height: 0.48rem;
+  margin: 0.3rem 0 0 2.86rem;
+  background: url('../i/logo.png') no-repeat;
+  background-size: 1.8rem 0.48rem;
+}
+.act-time {
+  width: 0.88rem;
+  height: 1.06rem;
+  position: absolute;
+  top: 0;
+  left: 0.4rem;
+}
+//ticketPart
+.ticketPart{
+  .bannerTitle{
+    display: block;
+    width: 5.38rem;
+    height: 0.74rem;
+    margin: 0 auto 0.4rem;
+  }
+  .ticket-banner{
+    width: 6.9rem;
+    height: 2.2rem;
+    margin-top: 0.2rem;
+    img{
+      width: 6.9rem;
+      height: 2.2rem;
+    }
+  }
+}
+
+// popup part
+.popMask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  background: rgba(0,0,0,0.6);
+}
+.popWrap {
+  position: fixed;
+  width: 6rem;
+  height: 6.56rem;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  transform: translate(-50%,-50%);
+  padding: 0 .5rem;
+  box-sizing: border-box;
+  background: url(../i/popbg.png) no-repeat;
+  background-size: 6rem 6.56rem;
+  moz-user-select: -moz-none;
+  -moz-user-select: none;
+  -o-user-select: none;
+  -khtml-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  .close {
+    position: absolute;
+    bottom: -.6rem;
+    left: 50%;
+    transform: translate(-50%,0);
+    width: 0.72rem;
+    height: 0.72rem;
+    img{
+      width: 100%;
+      height: 100%;
+    }
+  }
+  .face {
+    margin: -1.26rem auto;
+    width: 3.51rem;
+    height: 3.07rem;
+  }
+  .old {
+    // background: url('../i/popFaceOld.png') no-repeat;
+    // background-size: cover;
+  }
+  .new {
+    // background: url('../i/popFaceNew.png') no-repeat;
+    // background-size: cover;
+  }
+  .contentprize{
+    position: absolute;
+    top: 1.44rem;
+    // bottom: 3.02rem;
+    // left: 0.78rem;
+    left: 50%;
+    -webkit-transform: translate(-50%, 0);
+    transform: translate(-50%, 0);
+    width: 4.8rem;
+    height: 2.36rem;
+    text-align: center;
+    color: #D3A046;
+    &.prizeold1{
+      width: 4.68rem;
+      height: 2.64rem;
+      top: 2.28rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: url(../i/popPrizeTip.png) no-repeat;
+      background-size: 4.68rem 2.64rem;
+    }
+    &.prizeold2{
+      background: url(../i/popPrizeOld.png) no-repeat;
+      background-size: 4.8rem 2.36rem;
+    }
+    &.prizenew{
+      background: url(../i/popPrizeNew.png) no-repeat;
+      background-size: 4.8rem 2.36rem;
+    }
+    .old2{
+      .contentprize-num{
+        width: 4.48rem;
+        margin-top: 0.5rem;
+        font-size: 0.616rem;
+        font-family: 'MarkPro-Bold';
+      }
+      .contentprize-num::after {
+        position: absolute;
+        content: "元";
+        top: 0.55rem;
+        font-family: PingFangSC-Semibold;
+        // margin: 0.05rem 0 0 -0.25rem;
+        font-size: 0.308rem;
+        color: #D3A046;
+        text-align: center;
+      }
+      .contentprize-name{
+        margin-top: 0.06rem;
+				font-size: 0.224rem;
+				color: #540000;
+				text-align: center;
+      }
+    }
+    .new{
+      .prize-infobox{
+        width: 2.5rem;
+				height: 1.8rem;
+      }
+      .contentprize-num{
+        margin-top: 0.5rem;
+        font-size: 0.616rem;
+        font-family: 'MarkPro-Bold';
+      }
+      .cash .contentprize-num{
+        width: 2.18rem;
+      }
+      .contentprize-num::after {
+        position: absolute;
+        content: "元";
+        top: 0.55rem;
+        font-family: PingFangSC-Semibold;
+        // margin: 0.05rem 0 0 -0.25rem;
+        font-size: 0.308rem;
+        color: #D3A046;
+        text-align: center;
+      }
+      .contentprize-name{
+        margin-top: 0.06rem;
+				font-size: 0.224rem;
+				color: #540000;
+				text-align: center;
+      }
+      .jiaxi{
+        position: absolute;
+        top: 0;
+        left: 2.2rem;
+        .contentprize-name{
+          padding-left: 0.32rem;
+        }
+        .contentprize-num::after{
+          position: absolute;
+          content: "%";
+          top: 0.55rem;
+          font-size: 0.308rem;
+          font-family: 'MarkPro-Bold';
+          color: #D3A046;
+          text-align: center;
+        }
+      }
+    }
+  }
+  .title{
+    position: absolute;
+    top: -0.85rem;
+    left: 50%;
+    transform: translate(-50%,0);
+    width: 4.16rem;
+    height: 2.02rem;
+    font-size: 0.6rem;
+    font-family: PingFangSC-Semibold;
+    color: #86360B;
+    line-height: 1.65rem;
+    text-align: center;
+    background: url(../i/popRedTitle.png) no-repeat;
+    background-size: 4.16rem 2.02rem;
+  }
+  // .title {
+  //   position: absolute;
+  //   top:0.5rem;
+  //   width: 5rem;
+  //   font-size: 0.48rem;
+  //   color: #D0854B;
+  //   text-align: center;
+  // }
+  .content{
+    position: absolute;
+    width: 5.34rem;
+    text-align: center;
+    color: #FFD8B6;
+    font-size: 0.32rem;
+    &.new{
+      bottom: 1.6rem;
+    }
+    &.old1{
+      top: 1.1rem;
+    }
+    &.old2{
+      bottom: 2.07rem;
+    }
+    &.getMore{
+      bottom: 3rem;
+    }
+  }
+  .btn-mask{
+    position: absolute;
+    bottom: 0.4rem;
+    left: 50%;
+    -webkit-transform: translate(-50%, 0);
+    transform: translate(-50%, 0);
+    width: 5.36rem;
+    height: 0.8rem;
+    border-radius: 0.45rem;
+    background-image: linear-gradient(-180deg, #f1b851 0%, #f1b64d 100%);
+  }
+  .btn {
+    width: 5.36rem;
+    height: 0.8rem;
+    line-height: 0.8rem;
+    // background-image: linear-gradient(-180deg, #FFC05E 0%, #F6902A 100%);
+    background-image: -webkit-radial-gradient(50% 1%, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.00) 31%);
+    border-radius: 0.45rem;
+    font-family: PingFangSC-Semibold;
+    font-size: 0.36rem;
+    color: #620000;
+    text-align: center;
+  }
+}
+
+
+// rules part
+#rule {
+  moz-user-select: -moz-none;
+  -moz-user-select: none;
+  -o-user-select: none;
+  -khtml-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+.rulesTitle {
+  position: relative;
+  font-family: PingFangSC-Medium;
+  font-size: .32rem;
+  color: #FFD8B6;
+  font-weight: 600;
+  text-align: center;
+  margin: .32rem 0 .2rem 0;
+  .ruleBtn {
+    width: .32rem;
+    height: .32rem;
+    position: absolute;
+    padding: .1rem;
+    top: -.05rem;
+    right: .7rem;
+    // transform: rotate(90deg);
+    // background-size: 100%;
+    // background: url('../i/ruleBtn.png') no-repeat;
+  }
+  .rotateIcon {
+    transform: rotate(-180deg);
+  }
+}
+.ruleContentWrap {
+  width: 6.9rem;
+  padding-top: .23rem;
+  margin: 0 auto;
+  border-top: 1px solid rgba(255,225,165,.4);
+  .ruleItems {
+    font-family: PingFangSC-Regular;
+    font-size: .24rem;
+    color: #FFD8B6;
+    text-align: justify;
+    line-height: .45rem;
+  }
+}
+//Shareguide  Part
+.guide-mask{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  background: rgba(0,0,0,0.85);
+}
+.guide-arrow{
+  position: absolute;
+  width: 1.1rem;
+  height: 1.16rem;
+  right: 0.5rem;
+  top: 0.04rem;
+}
+.guide-title{
+  margin: 1.76rem auto 0;
+  font-family: PingFangSC-Medium;
+  font-size: 0.44rem;
+  color: #FFFFFF;
+  letter-spacing: 0;
+  text-align: center;
+}
+.welfare-content{
+  width: 6.42rem;
+  height: 4.92rem;
+  background: url(../i/guidewelfarebg.png) no-repeat;
+  background-size: 6.42rem 4.92rem;
+  margin: 0.52rem auto 0;
+  padding-top: 0.61rem;
+  .welfare-title{
+    font-family: PingFangSC-Medium;
+    font-size: 0.36rem;
+    color: #FFD8B6;
+    letter-spacing: 0;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .welfare-tip{
+    font-family: PingFangSC-Regular;
+    font-size: 0.28rem;
+    color: #FFD8B6;
+    letter-spacing: 0;
+    text-align: center;
+    margin: 0.08rem auto 0;
+  }
+  .boxWrap {
+    width: 5.6rem;
+    margin:0 auto;
+    padding-top: 0.5rem;
+  }
+  .cash {
+    float: left;
+    .prizeNum{
+      width: 2.1rem;
+    }
+    .prizeNum::after {
+      position: absolute;
+      content: "元";
+      top: 0.04rem;
+      font-family: PingFangSC-Semibold;
+      // margin: 0.05rem 0 0 -0.25rem;
+      font-size: 0.37rem;
+      color: #D3A046;
+      text-align: center;
+    }
+  }
+  .jx {
+    float: right;
+    .prizeNum::after {
+      position: absolute;
+      content: "%";
+      top: 0.1rem;
+      font-family: 'MarkPro-Bold';
+      // margin: 0.05rem 0 0 -0.25rem;
+      font-size: 0.37rem;
+      color: #D3A046;
+      text-align: center;
+    }
+  }
+  .prizeInfoBox {
+    width: 2.8rem;
+    height: 1.8rem;
+  }
+  .prizeName {
+    margin-top: 0.1rem;
+    font-size: 0.3rem;
+    color: #540000;
+    text-align: center;
+  }
+  .prizeNum {
+    position: relative;
+    margin: 0.2rem auto 0;
+    padding-right: 0.37rem;
+    font-size: 0.74rem;
+    color: #D3A046;
+    text-align: center;
+    // font-weight: bold;
+    font-family: 'MarkPro-Bold';
+  }
+}

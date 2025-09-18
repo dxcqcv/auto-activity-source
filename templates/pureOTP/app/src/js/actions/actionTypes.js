@@ -1,0 +1,3 @@
+const ADD_TOAST = "ADD_TOAST";
+const REMOVE_TOAST = "REMOVE_TOAST";
+export { ADD_TOAST, REMOVE_TOAST };

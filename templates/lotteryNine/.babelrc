@@ -1,0 +1,18 @@
+{
+  "presets": [
+    ["@babel/env", {
+      "targets": {
+        "browsers": ["last 2 versions", "ie 9", "safari >= 7"],
+        "ios": "8",
+        "android": "4.4"
+      },
+      "useBuiltIns": "entry",
+      "include": [],
+      "exclude": []
+    }]
+
+    
+  ]
+    ,
+  "plugins": ["array-includes","syntax-dynamic-import","@babel/plugin-transform-runtime"]
+}

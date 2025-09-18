@@ -1,0 +1,509 @@
+@import 'reset'
+
+// function
+// centerHor(width)
+
+// variables
+heighLight = #fffd6f
+btnWordsTop = 45px 
+bonusWordsTop = 109px
+
+// ribbon var
+ribbonStart = {
+  x: 380px,
+  y: 480px
+}
+ribbon = {
+  One: {
+    w: 39px,
+    h: 39px,
+    
+    startX: ribbonStart.x,
+    startY: ribbonStart.y,
+    animationName: 'ribbonOneJet',
+    endX: 575px,
+    endY: 338px
+  },
+  Two: {
+    w: 36px,
+    h: 36px,
+    
+    startX: ribbonStart.x,
+    startY: ribbonStart.y,
+    animationName: 'ribbonTwoJet',
+    endX: 36px,
+    endY: 197px
+  },
+  Three: {
+    w: 64px,
+    h: 64px,
+    
+    startX: ribbonStart.x,
+    startY: ribbonStart.y,
+    animationName: 'ribbonThreeJet',
+    endX: 607px,
+    endY: 439px
+  },
+  Four: {
+    w: 28px,
+    h: 28px,
+    
+    startX: ribbonStart.x,
+    startY: ribbonStart.y,
+    animationName: 'ribbonFourJet',
+    endX: 290px,
+    endY: 256px
+  },
+  Five: {
+    w: 40px,
+    h: 40px,
+    
+    startX: ribbonStart.x,
+    startY: ribbonStart.y,
+    animationName: 'ribbonFiveJet',
+    endX: 646px,
+    endY: 809px
+  },
+  Six: {
+    w: 18px,
+    h: 18px,
+    
+    startX: ribbonStart.x,
+    startY: ribbonStart.y,
+    animationName: 'ribbonSixJet',
+    endX: 647px,
+    endY: 642px
+  },
+  Seven: {
+    w: 18px,
+    h: 18px,
+    
+    startX: ribbonStart.x,
+    startY: ribbonStart.y,
+    animationName: 'ribbonSevenJet',
+    endX: 485px,
+    endY: 672px
+  },
+  Eight: {
+    w: 14px,
+    h: 14px,
+    
+    startX: ribbonStart.x,
+    startY: ribbonStart.y,
+    animationName: 'ribbonEightJet',
+    endX: 585px,
+    endY: 1057px
+  },
+  Nine: {
+    w: 32px,
+    h: 32px,
+    
+    startX: ribbonStart.x,
+    startY: ribbonStart.y,
+    animationName: 'ribbonNineJet',
+    endX: 99px,
+    endY: 336px
+  },
+  Ten: {
+    w: 18px,
+    h: 18px,
+    
+    startX: ribbonStart.x,
+    startY: ribbonStart.y,
+    animationName: 'ribbonTenJet',
+    endX: 104px,
+    endY: 107px
+  },
+  Eleven: {
+    w: 55px,
+    h: 54px,
+    
+    startX: ribbonStart.x,
+    startY: ribbonStart.y,
+    animationName: 'ribbonElevenJet',
+    endX: 608px,
+    endY: 54px
+  },
+  Twelve: {
+    w: 64px,
+    h: 103px,
+    
+    startX: ribbonStart.x,
+    startY: ribbonStart.y,
+    animationName: 'ribbonTwelveJet',
+    endX: 34px,
+    endY: 410px
+  },
+  Thirteen: {
+    w: 41px,
+    h: 41px,
+    
+    startX: ribbonStart.x,
+    startY: ribbonStart.y,
+    animationName: 'ribbonThirteenJet',
+    endX: 42px,
+    endY: 940px
+  },
+  Fourteen: {
+    w: 46px,
+    h: 46px,
+    
+    startX: ribbonStart.x,
+    startY: ribbonStart.y,
+    animationName: 'ribbonFourteenJet',
+    endX: 100px,
+    endY: 678px
+  },
+  Fifteen: {
+    w: 46px,
+    h: 46px,
+    
+    startX: ribbonStart.x,
+    startY: ribbonStart.y,
+    animationName: 'ribbonFifteenJet',
+    endX: 643px,
+    endY: 233px
+  },
+  Sixteen: {
+    w: 18px,
+    h: 18px,
+    
+    startX: ribbonStart.x,
+    startY: ribbonStart.y,
+    animationName: 'ribbonSixteenJet',
+    endX: 144px,
+    endY: 519px
+  },
+  Seventeen: {
+    w: 18px,
+    h: 18px,
+    
+    startX: ribbonStart.x,
+    startY: ribbonStart.y,
+    animationName: 'ribbonSeventeenJet',
+    endX: 482px,
+    endY: 259px
+  },
+  Eighteen: {
+    w: 18px,
+    h: 18px,
+    
+    startX: ribbonStart.x,
+    startY: ribbonStart.y,
+    animationName: 'ribbonEighteenJet',
+    endX: 159px,
+    endY: 769px
+  },
+}
+
+// variables end
+[hidden]
+  display none
+  
+.background
+  min-height 1206px
+
+.bg_wrap
+  width 750px; min-width 750px 
+
+.wrapper
+  width 750px; min-width 750px; min-height 100vh; 
+  background #7e01ff; overflow hidden
+  padding-bottom constant(safe-area-inset-bottom)
+  padding-bottom env(safe-area-inset-bottom)
+
+[relative]
+  position relative
+  
+.wheel_wrapper
+  width 75px; min-width 75px; height 65px; min-height 65px
+  position absolute; top 212px; left 455px
+  overflow hidden
+
+@keyframes spining
+  from 
+    transform rotate(0)
+  to
+    transform rotate(360deg)
+    
+
+.spin_wheel
+  animation spining 0.3s infinite linear 
+
+// animation start
+
+.ribbon  
+  position fixed; top 0; left 0
+  
+ribbonInit(w, h, endX, endY, dur=0.65s, animationName) 
+  transform translate(endX, endY)
+  animation dur cubic-bezier(0.15, 1.07, 0.58, 1) 1 animationName 
+  width w; height h
+
+ribbonMove(name, startX, startY, endX, endY)
+  @keyframes name
+    0%
+      transform translate(startX, startY)
+    100%
+      transform translate(endX, endY)
+      
+for name, attr in ribbon
+  .ribbon{name}
+    ribbonInit(w:attr.w, h:attr.h, endX:attr.endX, endY:attr.endY,  animationName:attr.animationName)
+  ribbonMove(name:attr.animationName, startX:attr.startX, startY:attr.startY,  endX:attr.endX, endY:attr.endY) 
+
+
+
+// animation end 
+
+.wheel_inner
+  position relative; top 3px
+
+.wheel_img
+  width 75px; min-width 75px; height 75px; min-height 75px
+
+.title
+  position absolute; top 298px; left: 105px
+  width 541px; min-width 541px; text-align center
+
+.title_first
+  color heighLight 
+  font-weight bold
+
+.title_second
+  color #fff
+  font-weight bold
+  margin-left 4px
+  
+.subtitle
+  position absolute; top 400px
+  width 100%; text-align center
+  font-size 24px; font-family SimHei; font-weight 500; color #fff
+  
+.subtitle_times
+  font-size 42px; color heighLight
+  padding 0 4px
+
+.prize_wrapper
+  position absolute; top 502px; left 38px
+  width 674px; min-width 674px; height 552px; min-height 552px
+  padding 0 10px 
+  font-size 0
+
+[prizeInner]
+  position relative
+  padding 0 0 20px 
+  height 172px; min-height 172px
+  display inline-block; vertical-align middle
+  background #fff
+  border-radius 5px
+  margin-left 10px
+  margin-top 10px
+  &:first-child,
+  &:nth-child(5)
+  &:nth-child(7)
+  &:nth-child(8)
+    margin-left 0
+
+[prizeImg]
+  width 152.25px; min-width 152.25px; height 121.8px; min-height 121.8px
+
+.prize_pic
+  padding 10px 1.875px 0
+
+.prizeWords
+  text-align center
+  font-size 20px; color #717ca2
+
+.prize_hover .prizeWords
+  color #fff
+
+.startBtn
+  display inline-block; vertical-align top 
+  cursor pointer 
+  width 342px; min-width 342px
+
+.normal_btn,
+.selected_btn,
+.btn_words,
+.bonus_words 
+  width 342px; min-width 342px
+  text-align center
+  position absolute; top 0
+
+.normal_btn,
+.selected_btn
+  height 193px; min-height 193px
+  max-width none 
+
+.btn_words
+  font-size 42px; color #fff; font-weight bold
+  top btnWordsTop
+  padding 0 15px
+  text-shadow 0 -2px 2px #570a0d
+  
+.bonus_words 
+  font-size 20px
+  top bonusWordsTop 
+  text-shadow 0 2px 2px #ff988b
+  padding 0 15px
+
+.btn_words_down
+  top btnWordsTop + 10px
+
+.bonus_words_down
+  top bonusWordsTop + 10px
+
+.prize_hover
+  background #ff359c
+
+.rules_wrapper
+  margin-top -100px; min-height 48px; margin-bottom 40px
+  
+.rules_title
+  text-align center; color #fff; font-size 28px
+  cursor pointer
+  position relative
+  
+.rules_title_arrow
+  width 36px; min-width 36px; height 13px; min-height 13px
+  background-repeat no-repeat
+  background-size cover
+  background-image  url('../img/arrowBottom.png') 
+  position absolute; top 48px; left calc(50% - 18px)
+  
+.rules_open .rules_title_arrow
+  transform rotate(180deg)
+
+.rules_contents
+  white-space pre-wrap
+  color #fff
+  position relative
+  padding 40px
+  font-size 24px
+
+
+.opacityShow-enter-active,
+.opacityShow-leave-active
+  transition opacity 0.25s ease-out
+
+.opacityShow-enter,
+.opacityShow-leave-to
+  opacity 0
+
+.mask
+  min-height 100vh
+  position fixed; z-index 2; top 0; left 0; right 0; bottom 0
+  background-color rgba(0,0,0,0.85)
+  padding-top 90px
+  
+.result_title
+  text-align center
+
+.originPrize
+  width 525px; min-width 525px; height 420px; min-height 420px
+
+.result_content
+  text-align center
+
+.result_words
+  font-size 48px; color #fff; text-align center
+  padding 68px 0 82px
+
+.result_btn_words
+  font-size 42px; color #fff; text-align center
+  position absolute; top calc(50% - 30px) ; 
+  width 100%; min-width 100%; 
+  font-weight bold
+  text-shadow 0 -2px 2px #570a0d
+
+.result_btn
+  text-align center
+
+[resultBtn]
+  width 483px; min-width 483px; height 126px; min-height 126px
+  cursor pointer
+
+.result_title_pic
+  width 541px; min-width 541px; height 170px; min-height 170px
+
+.toast 
+  position absolute; top 546px; left 50%; z-index 3
+  // transform translateX(-50%)
+  width 488px; border-radius 10px; margin-left -244px
+  text-align center
+  background rgba(0,0,0,0.8) 
+  padding 30px 20px
+  color #fff; font-size 28px
+
+.h5-loading-box
+  position absolute; left 50%; top 50%; z-index 9
+  width 108px; min-width 108px; height 108px; min-height 108px
+  margin-left -54px
+  margin-top -54px
+  overflow hidden
+  border-radius 100%
+  background rgba(0,0,0,0.5) 
+  & #svg
+    position absolute; left 50%; top 50%
+    width 84px; min-width 84px; height 84px; min-height 84px
+    margin-left -42px
+    margin-top -42px
+    animation spining 1s linear infinite
+
+.result_btn_close
+  color #acacac
+  cursor pointer
+  text-decoration underline
+  text-align center 
+  padding-top 20px
+
+.result_btn_close_without_link
+  color #ffffff; text-align center; font-size 36px; font-weight bold; line-height 88px
+  width 328px; height 88px
+  border 3px solid rgba(255,255,255,0.6)
+  border-radius 12px
+  margin 0 auto
+
+// .prizeI
+//   position relative
+//   &::before
+//     content ''
+//     position absolute
+//     top 0; right 0
+//     width 68px; height 68px
+//     background-repeat no-repeat
+//     background-size cover
+//     background-image url('../img/mian_bigprize.png')
+
+.specificPrize
+  position absolute
+  top 0; right 0
+  width 68px; height 68px
+  background-repeat no-repeat
+  background-size cover
+  background-image url('../img/mian_bigprize.png')
+  display none
+
+@svg bb 
+	@rect 
+		fill var(--color, black)
+		width 100%
+		height 100%
+		
+.testSVG
+	width 100px 
+	height 100px
+	border 1px solid transparent
+	border-image svg(bb param(--color #3399cc)) 2 2 stretch
+
+.testVW
+  width 100px
+  height 100px
+
+.testAspectRatio
+  position relative
+  aspect-ratio '16:9'
+  &::before
+    content ''
+

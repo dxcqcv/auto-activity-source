@@ -1,0 +1,70 @@
+
+.otp-wrap
+  width 660px; margin 0 auto; background #fff; border-radius 10px
+  padding 50px; 
+  // box-shadow 0 0 40px 17px rgba(55,154,254,0.22)
+
+input-bottom-space = 30px
+
+.otp-input
+  padding-bottom input-bottom-space; position relative
+  & > input
+    padding-left 30px; font-size 32px
+    width 560px; height 88px
+    background #FFFFFF; border 1px solid #CECECE; border-radius 10px;
+
+.normal-input-status
+  &:focus
+    border 2px solid #FBD238
+
+input.err-input-status
+  border 2px solid #FF0202
+  &:focus
+    border 2px solid #FF0202
+
+.hide
+  display none
+    
+base-color = #B80D27 
+
+.licence
+  font-size 24px; padding-top 25px
+  & > a
+    color base-color
+    text-decoration none
+
+.register-btn
+  width 560px; height 88px; background #FBD238; color base-color; text-align center
+  font-weight bold; font-size 32px; border-radius 10px
+
+.otp-id-code
+  color base-color; border-left 1px solid #cecece; padding 12px 18px 
+  position absolute; right 0; top 10px; width 240px; text-align center
+
+.pic-id-code
+  max-width 220px; max-height 88px
+  width 220px; height 88px
+  position absolute; right 0; top 0; border-top-right-radius 10px; border-bottom-right-radius 10px
+
+.err-tips
+  font-size 24px; color #FF0202; position absolute; left 30px; bottom input-bottom-space - 4;
+
+t-center()
+  text-align center
+
+.otp-title
+  color #000; font-size 30px; t-center(); padding-bottom 24px;  
+  
+
+.otp-sub-title
+  color #999; font-size 24px; t-center(); text-decoration line-through; padding-bottom 26px
+
+.otp-describe
+  color #f04a62; font-size 34px; t-center(); padding-bottom 20px
+
+.otp-prize
+  font-size 72px; padding-right 18px; font-weight 700
+
+::placeholder { /* Most modern browsers support this now. */
+   color:    #999;
+}

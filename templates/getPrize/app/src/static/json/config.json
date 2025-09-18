@@ -1,0 +1,40 @@
+{
+  "popupEnd":"default_top01.jpg",
+  "unreceivedWords":"立即领取",
+  "receivedWords":"已领过",
+  "receivedUrl": "http://www.baidu.com",
+  "receiveColor": "#fff",
+  "receiveBgColor": "#E0C89A",
+  "receiveShadowColor": "#8E6531",
+  "receiveEventData":"xpsuzwm7",
+  "pageTitle":"My Awesome Webapp",
+  "pageBgColor":"#fff",
+  "pageBgImg":"default_bg.jpg",
+  "topPathList": ["default_top01.jpg"],
+  "descPathList": ["default_desc.jpg"],
+  "rulesGather": {  "popupTitle":"活动规则","popupContent": "1.第一\n2.第二","popupContentColor": "#333"},
+  "otherAppLogin":"",
+  "cardBgColor":"#fff",
+  "cardListGather":[],
+  "APrizeGather":{ "popupTitle":"A prize title", "popupTitleColor":"#39c", "popupContent": "A prize content","popupContentColor": "#333", "popupBtnWords":"A prize btn","popupBtnLinks":"https://www.bing.com","popupBtnWordsColor":"#333","popupBtnBgColor":"#f00"},
+  "BPrizeGather":{ "popupTitle":"A prize title", "popupTitleColor":"#39c", "popupContent": "A prize content","popupContentColor": "#333", "popupBtnWords":"A prize btn","popupBtnLinks":"https://www.bing.com","popupBtnWordsColor":"#333","popupBtnBgColor":"#f00"},
+
+  "CPrizeGather":{ "popupTitle":"A prize title", "popupTitleColor":"#39c", "popupContent": "A prize content","popupContentColor": "#333", "popupBtnWords":"A prize btn","popupBtnLinks":"https://www.bing.com","popupBtnWordsColor":"#333","popupBtnBgColor":"#f00"},
+
+  "DPrizeGather":{ "popupTitle":"A prize title", "popupTitleColor":"#39c", "popupContent": "A prize content","popupContentColor": "#333", "popupBtnWords":"A prize btn","popupBtnLinks":"https://www.bing.com","popupBtnWordsColor":"#333","popupBtnBgColor":"#f00"},
+
+  "EPrizeGather":{ "popupTitle":"A prize title", "popupTitleColor":"#39c", "popupContent": "A prize content","popupContentColor": "#333", "popupBtnWords":"A prize btn","popupBtnLinks":"https://www.bing.com","popupBtnWordsColor":"#333","popupBtnBgColor":"#f00"},
+
+  "FPrizeGather":{ "popupTitle":"A prize title", "popupTitleColor":"#39c", "popupContent": "A prize content","popupContentColor": "#333", "popupBtnWords":"A prize btn","popupBtnLinks":"https://www.bing.com","popupBtnWordsColor":"#333","popupBtnBgColor":"#f00"},
+
+  "GPrizeGather":{ "popupTitle":"A prize title", "popupTitleColor":"#39c", "popupContent": "A prize content","popupContentColor": "#333", "popupBtnWords":"A prize btn","popupBtnLinks":"https://www.bing.com","popupBtnWordsColor":"#333","popupBtnBgColor":"#f00"},
+
+  "HPrizeGather":{ "popupTitle":"A prize title", "popupTitleColor":"#39c", "popupContent": "A prize content","popupContentColor": "#333", "popupBtnWords":"A prize btn","popupBtnLinks":"https://www.bing.com","popupBtnWordsColor":"#333","popupBtnBgColor":"#f00"},
+
+  "IPrizeGather":{ "popupTitle":"A prize title", "popupTitleColor":"#39c", "popupContent": "A prize content","popupContentColor": "#333", "popupBtnWords":"A prize btn","popupBtnLinks":"https://www.bing.com","popupBtnWordsColor":"#333","popupBtnBgColor":"#f00"},
+
+  "JPrizeGather":{ "popupTitle":"A prize title", "popupTitleColor":"#39c", "popupContent": "A prize content","popupContentColor": "#333", "popupBtnWords":"A prize btn","popupBtnLinks":"https://www.bing.com","popupBtnWordsColor":"#333","popupBtnBgColor":"#f00"},
+
+  "":""
+
+  }

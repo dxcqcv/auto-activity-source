@@ -1,0 +1,27 @@
+.DS_Store
+node_modules/
+static/projects
+static/archive
+static/node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+test/unit/coverage
+test/e2e/reports
+selenium-debug.log
+dist-old
+server-old
+templates/getPrize-old
+templates/register-old
+templates/lotteryNine/app/log
+templates/lotteryNine/app/dist-old
+update
+coverage
+test/client/__snapshots__
+
+# Editor directories and files
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln

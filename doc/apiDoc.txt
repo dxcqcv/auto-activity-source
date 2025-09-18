@@ -1,0 +1,25 @@
+﻿OMP生活会场抽奖，OMP理财会场抽奖[ op_omp_integral_draw.* ]
+
+流程
+1. 活动状态，/mtp-web/h5/op_omp_query_activity.json
+2. 积分总数，/mtp-web/h5/op_omp_query_activity_integral.json
+3. 免费抽奖资格，/mtp-web/h5/op_query_user_rights.json
+4. 积分抽奖次数，/mtp-web/h5/op_omp_query_available_draw_times.json
+5. 反作弊，/mtp-web/h5/op_query_anti_cheat_policy.json
+6. 抽奖（传不同参数），/mtp-web/h5/op_omp_integral_draw.json
+
+测试环境域名（2和5）  https://test2-mobile.stg.1qianbao.com
+测试2、5环境活动ID
+抽奖-积分：CJMB-01
+抽奖-资格：CJMB-02
+
+执行环境域名为 
+
+九宫格抽奖 APP内
+
+
+
+OMP-MGM 领取礼包[ op_omp_mgm_draw.* ]
+
+注册：ZCMB-01
+注册/外部OTP抽奖

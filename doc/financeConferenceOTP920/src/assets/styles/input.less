@@ -1,0 +1,505 @@
+.otpPart{
+	margin-top: .85rem;
+
+//OTP显示时的样式
+	.otp-bg{
+		margin: 0 auto 0.42rem;
+		width: 6.86rem;
+		background: url(../i/otpbg.png) no-repeat;
+		background-size: 6.86rem 100%;
+		padding-top: 0.88rem;
+		box-sizing: border-box;
+		.otp-title{
+			width: 3.66rem;
+			height: 0.64rem;
+			background: url(../i/otpPartTitle.png) no-repeat;
+			background-size: 3.66rem 0.64rem;
+			margin: -1.2rem auto 0;
+		}
+	}
+	//
+	.topBg {
+		margin: 0.28rem auto 0;
+		moz-user-select: -moz-none;
+			-moz-user-select: none;
+			-o-user-select: none;
+			-khtml-user-select: none;
+			-webkit-user-select: none;
+			-ms-user-select: none;
+			user-select: none;
+		width: 6.24rem;
+		height: 3.1rem;
+		background: url('../i/otpTopBg.png') no-repeat;
+		background-size: 6.24rem 3.1rem;
+	}
+	.prizeInfo {
+		.boxWrap {
+			width: 5.2rem;
+			margin:0 auto;
+			padding-top: 0.5rem;
+		}
+		.cash {
+			float: left;
+			.prizeNum{
+				width: 2.1rem;
+			}
+			.prizeNum::after {
+				position: absolute;
+				content: "元";
+				top: 0.04rem;
+				font-family: PingFangSC-Semibold;
+				// margin: 0.05rem 0 0 -0.25rem;
+				font-size: 0.4rem;
+				color: #D3A046;
+				text-align: center;
+			}
+		}
+		.jx {
+			float: right;
+			margin-left: 0.2rem;
+			.prizeName{
+				padding-left: 0.4rem;
+			}
+			.prizeNum::after {
+				position: absolute;
+				content: "%";
+				top: 0.1rem;
+				font-family: 'MarkPro-Bold';
+				// margin: 0.05rem 0 0 -0.25rem;
+				font-size: 0.4rem;
+				color: #D3A046;
+				text-align: center;
+			}
+		}
+		.prizeInfoBox {
+			width: 2.5rem;
+			height: 1.8rem;
+		}
+		.prizeName {
+			margin-top: 0.1rem;
+			font-size: 0.3rem;
+			color: #540000;
+			text-align: center;
+		}
+		.prizeNum {
+			position: relative;
+			margin-top: 0.2rem;
+			font-size: 0.8rem;
+			color: #D3A046;
+			text-align: center;
+			// font-weight: bold;
+			font-family: 'MarkPro-Bold';
+		}
+	}
+	//
+//新用户领取成功后的otpPart样式
+
+	.otpSucWrap {
+		width: 6.86rem;
+		height: 5.16rem;
+		margin: 0 auto 0.42rem;
+		background: url(../i/otpbg_suc_new.png) no-repeat;
+		background-size: 6.86rem 5.16rem;
+		padding-top: 0.88rem;
+		box-sizing: border-box;
+		.get-new-title{
+			width: 3.66rem;
+			height: 0.64rem;
+			background: url(../i/getPrizeNew.png) no-repeat;
+			background-size: 3.66rem 0.64rem;
+			margin: -1.2rem auto 0;
+		}
+		.otpSuc {
+			position: relative;
+		}
+		.topBg {
+			width: 6.24rem;
+			height: 3.04rem;
+			background: url('../i/otpTopBg_suc_new.png') no-repeat;
+			background-size: 6.24rem 3.04rem;
+		}
+		.sucTxtWrap {
+			position: absolute;
+			top:0.5rem;
+			left: 50%;
+			padding:0.2rem;
+			width: 4.8rem;
+			height: 1.4rem;
+			margin:0 auto;
+			transform: translate(-50%,0);
+			.sucTip {
+				font-size: 0.32rem;
+				color: #f03d3f;
+				text-align: center;
+			}
+			.prizeTip {
+				margin-top:0.6rem;
+				font-size: 0.24rem;
+				color: #c6a05f;
+				text-align: center;
+			}
+		}
+		.otpSucBtn {
+			width: 5.66rem;
+			height: 0.9rem;
+			margin: 0.09rem auto 0;
+			background-image: linear-gradient(-180deg, #f1b851 0%, #f1b64d 100%);
+			// background: -webkit-linear-gradient(-180deg, #FFC05E 0%, #F6902A 100%);
+			// background: -o-linear-gradient(-180deg, #FFC05E 0%, #F6902A 100%);
+			// background: -moz-linear-gradient(-180deg, #FFC05E 0%, #F6902A 100%);
+			// background: linear-gradient(-180deg, #FFC05E 0%, #F6902A 100%);
+			border-radius: 0.45rem;
+			.sucBtn
+			{
+				width: 100%;
+				height: 100%;
+				line-height: 0.9rem;
+				font-family: PingFangSC-Semibold;
+        font-size: 0.38rem;
+        color: #620000;
+        text-align: center;
+				// background-image: linear-gradient(-180deg, #FFC05E 0%, #F6902A 100%);
+        background: -webkit-radial-gradient(50% 1%, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.00) 31%);
+				// background: -o-radial-gradient(50% 31%, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.00) 31%);
+				// background: -moz-radial-gradient(50% 31%, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.00) 31%);
+				// background: radial-gradient(50% 31%, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.00) 31%);
+        // background-image: -webkit-gradient(radial,50% 31%, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.00) 31%);
+				border-radius: 0.45rem;
+			}
+		}
+//老用户领取现金红包后的样式
+		.get-old2-title{
+			width: 4rem;
+			height: 1rem;
+			background: url(../i/getPrizeOld2.png) no-repeat;
+			background-size: 4rem 1rem;
+			margin: -1.1rem auto 0;
+		}
+		.top-bg-old2{
+			margin: 0 auto;
+			width: 6.24rem;
+			height: 3.04rem;
+			background: url('../i/otpTopBg_suc_old2.png') no-repeat;
+			background-size: 6.24rem 3.04rem;
+			.prizeNum{
+				width: 4.8rem;
+			}
+		}
+		.prizeNum::after{
+			position: absolute;
+			content: "元";
+			top: 0.04rem;
+			font-family: PingFangSC-Semibold;
+			// margin: 0.05rem 0 0 -0.25rem;
+			font-size: 0.4rem;
+			color: #F22D47;
+			text-align: center;
+		}
+	}
+}
+
+.inputPrize {
+	display: block;
+	margin: -0.5rem auto 0.2rem;
+	font-family: PingFangSC-Regular;
+	font-size: 0.24rem;
+	text-align: center;
+	color: #FFB0AA;
+}
+.bgPlus {
+	width: 7.5rem;
+	height: 5.6rem;
+	margin-top: -1.2rem;
+	padding: 1.2rem 0 0;
+	background-size: 7.5rem 6.8rem;
+}
+.inputCom {
+	// height: 4.5rem;
+	margin-top: -1.2rem;
+	padding: 1.2rem 0 0.56rem;
+	background-size: 7.5rem 5.7rem;
+}
+.inputWrap {
+  position: relative;
+  text-align: center;
+  width: 6.24rem;
+  margin: 0 auto;
+  font-size: 0;
+  .inputWrap input {
+	  // font-size: .32rem;
+	  outline: none;
+	  padding: 0;
+	  // margin: 0;
+	  font-family: PingFangSC-Regular;
+	}
+	.borderClear {
+	  border: none;
+	  border-radius: 0.1rem;
+	}
+	.telWrap {
+	  background-color: #fff;
+	  // padding-left: .4rem;
+	  font-size:0;
+	  border-radius: 0.1rem;
+	  width: 6.24rem;
+	  margin: 0 auto;
+	  height: .8rem;
+	  overflow: hidden;
+	}
+	.telNum {
+	  	width:6.24rem;
+	  	height: .8rem;
+	  	text-indent: .3rem;
+	  	font-size: 0.32rem;
+		//color: #E3DBCF;
+	  // line-height: .8rem;
+	}
+	.subWrap {
+	  position: relative;
+	  margin-left: 0;
+	  padding: 0;
+	  margin-top: .3rem;
+	}
+	.getTelNum {
+	  	font-family: PingFangSC-Regular;
+	  	font-size: .32rem;
+	  	line-height: .8rem;
+	  	color: #620000;;
+			background-image: linear-gradient(to bottom, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.00) 31%);
+			border-radius: 0.1rem;
+			box-shadow: 0 0.04rem 0.1rem 0 #264F9B;
+			text-align: center;
+	}
+	.captchaWrap {
+	  margin-left: -.2rem;
+	  width: 4.178rem;
+	  height: .8rem;
+	  display: inline-block;
+	  background-color: #fff;
+	  border-radius: 0.1rem;
+	  overflow: hidden;
+	  font-size:0;
+	}
+	.leftEl {
+	  // line-height: .8rem;
+	  width: 4.178rem;
+	  height: .8rem;
+	  text-indent: .3rem;
+	  font-size: .32rem;
+	}
+	.rightElMask1{
+		background-image: linear-gradient(-180deg, #f1b851 0%, #f1b64d 100%);
+		// background-image: linear-gradient(-180deg, rgb(255, 192, 94) 0%, rgb(246, 144, 42) 100%);
+		width: 1.8rem;
+	  height: .8rem;
+		border-radius: 0.1rem;
+		float: right;
+	}
+	.rightElMask2{
+		background: #C5C5C5;
+		width: 1.8rem;
+	  height: .8rem;
+		border-radius: 0.1rem;
+		float: right;
+	}
+	.rightEl {
+	  line-height: .8rem;
+	  width: 1.8rem;
+	  height: .8rem;
+	}
+	.otpBtnMask{
+		background-image: linear-gradient(-180deg, #f1b851 0%, #f1b64d 100%);
+    /* background-image: -webkit-radial-gradient(50% 31%, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.00) 31%); */
+    border-radius: 22.5px;
+    width: 5.66rem;
+    margin: 0 auto;
+	}
+	.otpBtn {
+	  	width: 5.66rem;
+	  	height: 0.9rem;
+	    margin: .3rem auto 0;
+	  	line-height: 0.9rem;
+	  	font-family: PingFangSC-Semibold;
+		  font-size: 0.38rem;
+		  color: #620000;
+		  text-align: center;
+	    // background-image: linear-gradient(-180deg, #FFC05E 0%, #F6902A 100%);
+	    background-image: -webkit-radial-gradient(50% 1%, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.00) 31%);
+		  border-radius: 0.45rem;
+			box-shadow: 0 0.04rem 0.1rem 0 #264F9B;
+	}
+	.agreePto {
+	  width: 3.5rem;
+	  height: .33rem;
+	  font-size: .24rem;
+	  color: rgba(255,255,255,0.60);
+	  font-family: PingFangSC-Regular;
+	  margin: 0 auto;
+	  margin-top: .4rem;
+	}
+	.agreePto a {
+	  color: rgba(255,255,255,0.60);
+	  text-decoration:underline;
+	}
+	// #liWrapper {
+	//   padding: 0;
+	//   margin: .3rem 0 .31rem 0;
+	// }
+	// .intestItems {
+	//   width: 5.7rem;
+	//   height: 1.18rem;
+	//   line-height: .85rem;
+	//   margin: 0 auto;
+	//   margin-top: .2rem;
+	//   font-size: 0;
+	//   padding: .26rem .34rem .36rem .36rem;
+	//   background-size: cover;
+	//   background-image: url('../i/popBg.png');
+	// }
+	// .intestItem1 {
+	//   line-height: .66rem;
+	// }
+	// .keyWords {
+	//   font-size: .4rem;
+	//   font-weight: 700;
+	//   color: #C8864E;
+	//   margin-top: .28rem;
+	//   font-family: PingFangSC-Semibold;
+	// }
+	// .proBtn {
+	//   width: 1.3rem;
+	//   height: .36rem;
+	//   line-height: .36rem;
+	//   font-size: .22rem;
+	//   color: #FFFFFF;
+	//   border-radius: 4px;
+	//   text-align: center;
+	//   margin: .18rem 0 0 .18rem;
+	//   ont-family: PingFangSC-Regular;
+	//   background-image: linear-gradient(-270deg, #FF6F26 0%, #FF5637 100%);
+	// }
+	// .intestNum {
+	//   font-size: .68rem;
+	//   color: #FF5637;
+	//   font-weight: 700;
+	//   font-family: MarkPro-Bold;
+	// }
+	// .percentRate {
+	//   font-size: .24rem;
+	//   color: #FF5637;
+	//   margin: -.15rem 0 0 .1rem;
+	//   font-family: PingFangSC-Semibold;
+	// }
+	// .intestItem2 {
+	//   font-size: .24rem;
+	//   color: #C8864E;
+	//   line-height: .24rem;
+	//   font-family: PingFangSC-Regular;
+	// }
+	// .month {
+	//   font-size: .32rem;
+	//   color: #FF5637;
+	//   font-weight: 700;
+	//   font-family: MarkPro-Bold;
+	// }
+	// .moreDesc {
+	//   font-size: .24rem;
+	//   color: #BB8C56;
+	//   text-align: center;
+	//   font-family: PingFangSC-Regular;
+	// }
+	// .addIncome {
+	//   position: relative;
+	//   width: 6.3rem;
+	//   height: 5.58rem;
+	//   padding: .53rem .15rem 0 .15rem;
+	//   text-align: center;
+	//   font-size: 0;
+	//   margin: .4rem auto .95rem;
+	//   background-size: cover;
+	//   background-image: url('../i/popBg.png');
+	// }
+	// .liveHead {
+	//   padding: 0 .35rem 0 .35rem;
+	// }
+	// .headTxt {
+	//   font-size: .36rem;
+	//   color: #C38D60;
+	//   letter-spacing: 0;
+	//   font-weight: 700;
+	//   margin-top: .53rem;
+	//   font-family: PingFangSC-Medium;
+	// }
+	// .line {
+	//   width: 1.35rem;
+	//   height: .02rem;
+	//   margin-top: .27rem;
+	// }
+	// .leftLine {
+	//   background-image: linear-gradient(to right, #E3C199 30%, #C38D60 100%);
+	// }
+	// .rightLine {
+	//   background-image: linear-gradient(to left, #C38D60 100%, #E3C199 30%);
+	// }
+	// .icon {
+	//   width: .11rem;
+	//   height: .11rem;
+	//   transform: rotate(-315deg);
+	//   background-color: #C38D60;
+	//   margin-top: .23rem;
+	// }
+	// .addIncomeWrap {
+	//   position: relative;
+	//   width: 5.7rem;
+	//   height: 1.76rem;
+	//   margin: .36rem auto 0;
+	//   padding-top: .2rem;
+	//   background-size: cover;
+	//   background-image: url('../i/popBg.png');
+	// }
+	// .sevenDay {
+	//   font-size: .26rem;
+	//   color: #C38D60;
+	//   letter-spacing: 0;
+	//   font-family: PingFangSC-Regular;
+	// }
+	// .lineRate {
+	//   position: relative;
+	//   top: -.3rem;
+	// }
+	// .deadTime {
+	//   opacity: 0.6;
+	//   font-size: .18rem;
+	//   color: #C38D60;
+	//   letter-spacing: 0;
+	//   font-family: PingFangSC-Regular;
+	// }
+	// .adItems {
+	//   width: 33.33%;
+	//   margin-top: .47rem;
+	//   text-align: center;
+	// }
+	// .imgItems {
+	//   width: .68rem;
+	//   height: .68rem;
+	// }
+	// .adItems p {
+	//   font-size: .2rem;
+	//   color: #C38D60;
+	//   line-height: .2rem;
+	//   margin-top: .25rem;
+	//   font-family: PingFangSC-Regular;
+	// }
+	input::-webkit-input-placeholder{
+	    color:#e3dbcf;
+	}
+	input::-moz-placeholder{   /* Mozilla Firefox 19+ */
+	    color:#e3dbcf;
+	}
+	input:-moz-placeholder{    /* Mozilla Firefox 4 to 18 */
+	    color:#e3dbcf;
+	}
+	input:-ms-input-placeholder{  /* Internet Explorer 10-11 */
+	    color:#e3dbcf;
+	}
+}

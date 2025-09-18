@@ -1,0 +1,67 @@
+2.	功能描述
+2.1.	抽奖模板
+2.1.1.	支持外发抽奖登录态转换
+配置项（单选）： app内；app外连登
+如果检测环境是app外连登，则使用转换登录态进行抽奖：
+1. 调用接口登录态token
+2. 调用mtp接口取到内部登录态，进行抽奖
+3. 风控字段使用app外的方法获得
+
+2.2.	注册模板
+2.2.1.	展示字段最新内容
+打开新项目和已有项目时，每个字段展示当前现有内容。（同抽奖模板）
+
+2.3.	领奖模板
+2.3.1.	展示字段最新内容
+打开新项目和已有项目时，每个字段展示当前现有内容。（同抽奖模板）
+2.3.2.	活动规则内容可配
+2.3.3.	支持外发抽奖登录态转换
+配置项： app内；app外连登
+如果检测环境是app外连登，则使用转换登录态进行抽奖：
+1. 调用接口登录态token
+2. 调用mtp接口取到内部登录态，进行抽奖
+3. 风控字段使用app外的方法获得
+
+import fingerprint from '../../assets/js/fingerprint'
+
+if(/1qianbao/i.test(ua)){
+             this.ifAcStart()   //查询积分抽奖活动状态
+          }else{
+                  window.randomStr=fingerprint.single().randomString();
+             getYQBaccessToken().then(res=>{
+               getYQBcookie(res.data.token).then(res=>{
+                  this.ifAcStart()   //查询积分抽奖活动状态
+               }).catch(()=>{
+                  this.state=3
+                  this.setMessage('网络异常，请稍后再试~')
+               })
+             }).catch(()=>{
+               this.state=3
+               this.setMessage('网络异常，请稍后再试~')
+             })
+          }
+
+
+//-
+
+/*获取AccessToken*/
+export function getYQBaccessToken() { 
+  const url = host.single().mzoneMTPURL()+ "/token/yqb.json"
+  const data = {
+    deviceId:window.randomStr,
+    appId: "100001"
+  }
+
+  return axio('post',url, data)
+}
+/*转换AccessToken*/
+export function getYQBcookie(Accesstoken) { 
+  const url = host.single().getMTPURL()+ "/mtp-web/h5/op_apply_internal_h5_cookie_by_token.json"
+  const data = {
+    appId: 'M-100001',
+    token: Accesstoken
+  }
+
+  return axio('post',url, data)
+}
+

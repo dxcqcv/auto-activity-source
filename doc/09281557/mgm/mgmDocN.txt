@@ -1,0 +1,411 @@
+常规运营活动流程文档（MGM）
+MGM ( menber get menber ) 是常用的拉新活动方式，主要活动流程为:
+
+老用户在活动主页面（活动主页面一般场景在APP内部）发起分享给朋友
+分享完之后返回主页面 / 有朋友注册成功并达到一定要求后下发分享推荐人奖励 / 抽奖机会等
+朋友可通过分享的地址进入活动的注册页面注册成功成为壹钱包用户，达到一定的要求后（购买理财产品 / 购买商城商品 / 生活缴费等等）下发本次活动新用户奖励。
+在活动主页面监控是否分享成功有两种方式：
+
+一种是使用普通native控件分享在分享回调中得知状态（分享回调有失败和成功回调两种） 并调用抽奖接口 发奖；
+另外一种是使用普通native控件分享在分享回调中得知状态（分享回调有失败和成功回调两种）并调用分享成功通知接口op_share_message告知MTP，由MTP通知（ 通过发消息 ）barley进行发奖等操作（需要在barley后台配置分享相关规则）。
+ 编辑
+op_share_message数据请求返回示例
+request ：
+
+{
+  "sharePosition": "sharePosition,分享场景码",
+  "shareChannel": "WXSceneSession  分享渠道 [朋友圈:WXSceneTimeLine，微信好友：WXSceneSession,微博：Weibo,QQ空间：Qzone]",
+  "shareStatus": "1   0:开始分享;1:分享成功",
+  "clientId": "tokenNo 风控字段",
+  "operationType": "MGM_share",
+  "appId": "appId 浏览器类型，风控字段 " 
+}
+response:
+
+{
+
+  "resultCode": "返回码 ",
+  "resultMsg": "返回结果",
+  "sessionId": "客户端与服务器端的通讯token",
+  "traceNo": "tno" 
+}
+ 编辑
+MGM业务页面主要构成部分
+活动主页面 + 活动注册页面
+
+ 编辑
+一、 活动主页面主要功能
+查询活动状态（不一定有）、分享（一定有）、抽奖（不一定有）、展示活动奖励好友列表（不一定有）
+
+ 编辑
+1. 查询活动状态（不一定有）
+通过本次活动的activityId调用MTP接口（如下）查询当前的活动状态，活动未开始或者活动已结束时页面上提示（弹窗提示或者页面显眼处文案提示），活动进行中时正常展示页面不做提示。
+
+op_ mgm _query_activity.json 不需要登陆态，可在APP外使用
+op_ omp _query_activity.json 需要登陆态，须APP内使用
+ 编辑
+op_mgm_query_activity.json、op_mgm_query_activity.json（一样的请求返回）示例
+request:
+
+{
+    "activityId":"SXLX-0521",
+    "appId":"safari" 
+}
+response:
+其中重要的参数是 status ：“YS”：活动正在进行中；“YJ”：未开始；其他一般按活动未开始处理。
+
+{
+    "resultCode":"1000",
+    "resultMsg":"操作成功",
+    "serverTime":1528768573792,
+    "sessionId":null,
+    "startTime":1528442100000,
+    "status":"YS",
+    "todayLimit":-1,
+    "totalLimit":-1,
+    "traceNo":"35851696" 
+}
+ 编辑
+2. 分享（一定有） 编辑
+1.普通native控件分享
+一般场景在APP内部，调用native的分享， 分享出去的URL地址为注册页面地址，必须包含活动ID和当前用户UID（从APP直接分享出来的页面在UR后面会自动添加上当前用户UID,字段为“yqb_disambi g uity_uid”，不过之前有个错误版本字段为“yqb_disambi q uity_uid”,需注意兼容） ：
+
+window.handlerShareSuccess = function shareSuccess(){// 分享成功回调
+    console.log('分享成功回调--可在此处添加分享成功的操作');
+    //如需在分享成功中跳用抽奖接口或者记资格接口，在此处调用
+};
+
+window.handlerShareFail = function shareFail(){// 分享失败回调
+    console.log('分享失败回调--可在此处添加分享失败的操作');
+    //此时native会弹出“分享失败”的toast提示，无需重复提示
+};
+
+if (window.YiQianBao && window.YiQianBao.UniversalJSFunction) {
+
+    let shareParameter;
+    let shareParams = {
+    business: business,  //场景码
+    success: "window.handlerShareSuccess()",
+    fail: "window.handlerShareFail()",
+    shareParameter: shareParameter
+    }
+
+    window.YiQianBao.UniversalJSFunction('getSharePlugin', 'show', shareParams);
+
+}
+ 编辑
+2.二维码分享 有些需求的分享不是直接从一个APP分享到另外一个APP，而是直接生成需要分享出去的页面二维码，被推荐人直接扫或者截图分享出去，这种分享方式的好处是不限制分享目标APP并且没有被分享页面因某些字敏感之类的无法显示初正常小图和文案甚至域名被屏蔽的风险，使用步骤如下：
+安装qrious依赖 npm install --save qrious
+代码中引入const QRious = require('qrious');
+添加dom:<canvas id="qr"></canvas>
+在点击出现时代码示例为（默认生成白底黑色的二维码，可通过background/foreground设置）：
+const qr = new QRious({ 
+  element:document.getElementById('qr'),
+  level:'H',  //二维码的误差校正级别(L, M, Q, H)。
+  size:5 * 100 * (document.documentElement.clientWidth / 750),   //二维码的尺寸，单位像素。
+  value:url    //需要编码为二维码的值
+});
+值得注意的是，上面需要生成的url中需要带有的uid是需要我们自己调用接口（op_query_customer_info.json）拿的哦～
+
+request:
+
+{
+
+  "clientId":"token_no 风控字段",
+  "operationType":"op_query_customer_info.json",
+  "appId":"风控字段，浏览器类型" 
+}
+response：会返回很多信息过来，但我们只拿uid即可
+
+
+{
+  "idCardType": "证件类型。1.表示身份证 [只有在resultCode为1000时才会返回]",
+  "idCardNo": "注册时的证件号码。如果是身份证则是身份证的前4位+后4位 [只有在resultCode为1000时才会返回]",
+  "student": "是否是大学生 [只有在resultCode为1000时才会返回]",
+  "userInfo": {
+    "userId": "会员编号 [在服务器端为用户编号，系统唯一]",
+    "account": "账户编码 [在服务器端为用户资金账户的标识]",
+    "phoneNum": "手机号",
+    "realName": "真是姓名",
+    "accountType": "账户类型 [1.普通账户,2.公共]",
+    "accountStatus": "会员状态 [1.注册中的状态（头像未上传）,2.\t激活状态, 4.注销状态,5.\t未注册状态.]",
+    "headImageUrl": "下载资源的地址。 [如果用户还没有上传头像则该字段将不会返回。]",
+    "imageType": "图片类型 [1.JPG,2.GIF,3.PNG,如果用户还没有上传头像则该字段将不会返回。]",
+    "authLevel": "实名级别 [C：表示弱实名,B：表示中实名]",
+    "createTime": "会员注册时间 [用户注册时间]",
+    "loginPasswdStrength": "会员登录密码强度 [登录密码强度。A: 强,B: 中,C: 弱,仅当是当前用户才返回]",
+    "payPasswdStrength": "会员支付密码强度 [A: 强,B: 中,C: 弱,仅当是当前用户才返回]",
+    "regChannel": "注册渠道",
+    "uid": "用户18位长度的uid     // 拿这个！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！",
+    "accountPayLevel": "支付账户级别 [用户验证等级 0,1,2,3]",
+    "hasChecked": "是否校验过姓名 [只有转账业务查询用户信息时才会返回该字段。Y:校验过，N：未校验过]",
+    "risk": "账户风险状态" 
+  },
+  "payPwdExist": "支付密码设置状态 [T：已设置；F ：未设置 添加于20150414]",
+  "resultCode": "返回码 ",
+  "resultMsg": "返回结果",
+  "sessionId": "客户端与服务器端的通讯token",
+  "traceNo": "tno" 
+}
+
+ 编辑
+3. 抽奖（不一定有）
+抽奖一般在分享成功后回到页面时触发，形式不一定是抽奖，也可调用接口记资格等，抽奖接口视当前活动发的奖励内容而定（需让需求方确定接口），包括但不限于如下接口：
+
+op_omp_draw.json 免费抽奖
+op_omp_get_integral.json 领积分
+op_omp_integral_draw.json 积分抽奖
+等等
+ 编辑
+op_omp_draw.json数据请求返回示例
+request:
+
+{
+    "activityId":"FLR-071218",   //活动Id
+    "appId":"M-100001",         //浏览器类型，"M-10000"表示APP内部
+    "clientId":"7a8d78411831ada4c6e254a76532a018e0366858",   //deviceID风控字段
+    "operationType":"op_omp_draw",
+    "byPosition":true,   //返回的奖品若是ABCD中奖位置（不清楚需问明需求方）则为true，否则为false
+    "useQualify":true    //是否使用权益（不清楚需问明需求方）
+}
+response：
+
+{
+  "position": "权益位置 [理财分会场：A-50元理财券; 生活分会场:  A-2元全场通用券; B-5元全场通用券\nC-50元全场通用券; 其他均为未中奖\n]",
+  "items": [
+    {
+      "prizeNo": " [奖品代码 C：卡券；J：积分；G：体验金；Q：资格 E: 线下券]",
+      "prizeName": " [奖品名称, 卡券名称, 在线下券的情况下表示线下券码]",
+      "prizeStatus": " [奖品状态]",
+      "prizeValue": " [卡券金额、 积分值， 体验金值, 其中金额的单位为分 ]" 
+    }
+  ],
+  "resultCode": "返回码 ",
+  "resultMsg": "返回结果",
+  "sessionId": "客户端与服务器端的通讯token",
+  "traceNo": "tno" 
+}
+
+resultCode对应一场码基本都需要处理（处理方式由需求定）：
+
+1504-抽奖达上限
+1505-无活动规则
+1506-总限次已满
+1509-抽奖失败
+1510-理财老用户
+1521-轮空
+1522-风控拦截
+1000-操作成功
+1022-参数错误
+ 编辑
+op_omp_get_integral.json数据请求返回示例
+request:
+
+{
+  "activityId": "活动ID [活动ID,多个活动id可以通过,号来分割]",
+  "byPosition": "是否根据抽奖位置进行领奖、抽奖 [default false, 为true时将返回中奖位置]",
+  "useQualify": "使用资格 [default false, 为true时将扣除资格]",
+  "jsResult": "js 函数结果,由风控防刷接口返回",
+  "jsToken": "js token，,由风控防刷接口返回",
+  "captchaToken": "图片验证码token，可选",
+  "appId": "应用编号，浏览器类型，风控字段",
+  "clientId": "移动终端的标识 [只用于数据分析，不影响业务运行。]，deviceId,风控字段",
+  "operationType": "操作类型",
+  "sessionId": "会话标识，可选" 
+}
+response：在成功返回的时候"integral"值一般要求展示在结果弹窗或者结果页上
+
+{
+  "integral": "领取的积分数 [领取的积分数]",
+  "resultCode": "返回码 ",
+  "resultMsg": "返回结果",
+  "sessionId": "客户端与服务器端的通讯token",
+  "traceNo": "tno" 
+}
+需处理的异常返回码：
+
+1505-无活动规则
+1507-领取积分失败
+1508-领取积分已达上限
+ 编辑
+op_omp_integral_draw.json数据请求返回示例
+request:
+
+
+{
+  "activityId": "活动ID [活动ID,多个活动id可以通过,号来分割]",
+  "byPosition": "是否根据抽奖位置进行领奖、抽奖 [default false, 为true时将返回中奖位置]",
+  "useQualify": "使用资格 [default false, 为true时将扣除资格]",
+  "jsResult": "js 函数结果,由风控防刷接口返回的值",
+  "jsToken": "js token,由风控防刷接口返回的值",
+  "captchaToken": "图片验证码token，可不传",
+  "appId": "应用编号，风控字段，浏览器类型",
+  "clientId": "移动终端的标识 [只用于数据分析，不影响业务运行。]， 风控字段，deviceId",
+  "operationType": "操作类型",
+  "sessionId": "会话标识，可不传" 
+}
+response:
+
+{
+  "prizeNo": "奖品代码 [奖品代码],如ABCD，对应需要在页面展示什么奖励需要需求方提供给我们",
+  "integral": "领取的积分数 [领取的积分数]，奖品为积分时会返回",
+  "resultCode": "返回码 ",
+  "resultMsg": "返回结果",
+  "sessionId": "客户端与服务器端的通讯token",
+  "traceNo": "tno" 
+}
+需要处理的异常返回码：
+
+1502-需要WLT bind ------ 调用native方法window.YiQianBao.UniversalJSFunction("bindWLT", "window.bindWLTSuc()","window.bindWLTFail()")
+1503-积分不足
+1504-抽奖达上限
+1505-无活动规则
+1509-抽奖失败
+1000-操作成功
+1519-轮空
+1529-扣除用户权益失败
+1528-该用户该批次的资格余量不足
+ 编辑
+4. 展示活动奖励好友列表（不一定有）
+展示活动奖励好友列表一般在进入页面时调用查询接口，查询到数据之后展示在页面上，基本无交互。可包括但不限于以下接口：
+
+op_mgm_query_commission MGM 返佣查询
+query_rebate_rights 查询累计和当日的奖励
+op_mgm_query_prize OMP奖励汇总查询
+op_mgm_query_prize_detail OMP推荐人奖励明细查询
+op_mgm_query_prize_member_detail OMP推荐人奖励明细查询-针对人员
+ 编辑
+op_mgm_query_commission.json数据请求返回示例：
+request:
+
+{
+  "ccType": "明细类型 [0：待发放, 1：已到账]",
+  "pageNum": "默认为1 [页码]",
+  "pageSize": "分页大小 [默认10]",
+  "activityId": "活动ID [活动ID,多个活动id可以通过,号来分割]",
+  "byPosition": "是否根据抽奖位置进行领奖、抽奖 [default false, 为true时将返回中奖位置]   可选",
+  "useQualify": "使用资格 [default false, 为true时将扣除资格]   可选",
+  "jsResult": "js 函数结果    可选",
+  "jsToken": "js token   可选",
+  "captchaToken": "图片验证码token  可选",
+  "appId": "应用编号    可选",
+  "clientId": "移动终端的标识 [只用于数据分析，不影响业务运行。]    可选",
+  "operationType": "操作类型   可选",
+  "sessiod": "会话标识    可选" 
+}
+response:
+
+{
+  "items": [
+    {
+      "scene": " [返佣场景 M：商城，H：理财；S：分享；L：登陆]",
+      "dateStr": " [日期]",
+      "cmType": " [返佣类型 J：积分；M：金额]",
+      "actualValue": " [真实购买金额、 积分值， 其中金额的单位为分 ]",
+      "initialValue": " [初次购买金额、 积分值， 其中金额的单位为分 ]",
+      "buyAmount": " [购买数量]",
+      "returnAmount": " [退货数量]",
+      "productName": " [商品名称]",
+      "recdMobile": " [被推荐人手机号掩码]" 
+    }
+  ],
+  "totalPages": "总页数",
+  "resultCode": "返回码 ",
+  "resultMsg": "返回结果",
+  "sessionId": "客户端与服务器端的通讯token",
+  "traceNo": "tno" 
+}
+ 编辑
+query_rebate_rights数据请求返回示例：
+request:
+
+
+{
+  "activityId": "活动ID",
+  "appId": "应用编号",
+  "clientId": "移动终端的标识 [只用于数据分析，不影响业务运行。]",
+  "operationType": "操作类型" 
+}
+response:
+
+{
+  "moneyToday": "今日最新奖励金额",
+  "integralToday": "今日最新奖励积分",
+  "moneyHistory": "累计到账金额",
+  "integralHistory": "累计到账积分",
+  "moneyToBeIssued": "待发放金额",
+  "resultCode": "返回码 ",
+  "resultMsg": "返回结果",
+  "sessionId": "客户端与服务器端的通讯token",
+  "traceNo": "tno" 
+}
+ 编辑
+op_mgm_query_prize数据请求返回示例：
+request:
+
+{
+  "activityId":"LCMGM-1229",
+  "operationType":"op_mgm_query_prize.json",
+  "appId":"M-100001" 
+}
+response:
+
+{
+
+    "resultCode": "1000",
+    "resultMsg": "操作成功",
+    "sessionId": null,
+    "traceNo": "57803512",
+    "integral": 0,    //领取的积分数 [领取的积分数]
+    "mgmCount": 0   //人数 [邀请人数
+}
+ 编辑
+op_mgm_query_prize_detail、op_mgm_query_prize_member_detail（两个接口一样）数据请求返回示例：
+request:
+
+{
+  "activityId": "LCMGM-1229",
+  "pageNum": 1,
+  "pageSize": 10,
+  "operationType":"op_mgm_query_prize_detail.json",
+  "appId": "M-100001" 
+}
+response：
+
+
+{
+  "totalPage": "总页数 [总页数]",
+  "items": [
+    {
+      "mp": "被荐人手机 [被荐人手机掩码返回]",
+      "recTime": "被荐时间 [被荐时间yyyy.MM.dd]",
+      "logo": "头像 [头像]",
+      "integral": "被荐奖励 [被荐奖励]",
+      "type": "被荐类型 [1:理财返佣]" 
+    }
+  ],
+  "resultCode": "返回码 ",
+  "resultMsg": "返回结果",
+  "sessionId": "客户端与服务器端的通讯token",
+  "traceNo": "tno" 
+}
+ 编辑
+二、 活动注册页面主要功能
+活动注册页面主要功能为常规注册， 在调用注册接口时必须包含推荐人ID（referee） ，请求部分示例如下：
+
+
+{
+  activityId:"HBPP-10000",
+  appId:"chrome",
+  businessId:"H5JFLMLKQ",
+  byPosition:true,
+  channelId:"H-100041",
+  clientId:"4820acdeb3370ade556c1f5d07816769",
+  jsResult:5,
+  jsToken:"ecdb1c09-886e-4be4-8b85-0c0bc3a881be",
+  mcId:"weixin",
+  mp:"13456789876",
+  operationType:"",
+  referee:"881910420111101101",
+  smsCode:"123345" 
+}

@@ -1,0 +1,67 @@
+@import './mod/common';
+#toastMessageWrap{
+      position: fixed;
+      z-index: 99;
+      top: 40%;
+      left: 0;
+      right: 0;
+      margin: 0.1rem auto;
+      padding: 0.1rem;
+      text-align: center;
+      .message{
+          position: relative;
+          z-index: 99;
+          left: 0;
+          right: 0;
+          margin: 0.1rem auto;
+          background-color: rgba(27, 26, 26, 0.68);
+          color: white;
+          font-size: 0.32rem;
+          padding: 0.2rem;
+          max-width: 80%;
+          text-align: center;
+          opacity: 1;
+          display: inline-block;
+          word-wrap: break-word;
+          border-radius: 0.08rem;
+      }
+  }
+  .fadeOut {
+    display: none;
+  }
+  .fade {
+      animation:fade 3s linear 0s;
+      animation-iteration-count: 1;
+      animation-fill-mode: forwards;
+      display: block;
+  }
+  @keyframes fade {
+      0% {  opacity:0;}
+      17% {  opacity:1;}
+      83% { opacity:1;}
+      100% { opacity:0;}
+  }
+  @-webkit-keyframes fade {
+      0% {  opacity:0;}
+      17% {  opacity:1;}
+      83% { opacity:1;}
+      100% { opacity:0;}
+  }
+  @-ms-keyframes fade {
+      0% {  opacity:0;}
+      17% {  opacity:1;}
+      83% { opacity:1;}
+      100% { opacity:0;}
+  }
+  @-o-keyframes fade {
+      0% {  opacity:0;}
+      17% {  opacity:1;}
+      83% { opacity:1;}
+      100% { opacity:0;}
+  }
+  @-moz-keyframes fade {
+      0% {  opacity:0;}
+      17% {  opacity:1;}
+      83% { opacity:1;}
+      100% { opacity:0;}
+  }

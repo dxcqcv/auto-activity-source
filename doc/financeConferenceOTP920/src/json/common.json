@@ -1,0 +1,77 @@
+{
+	"timeNode":"2018/11/30 23:59:59",
+	"activityId903":"MGM-920",
+	"activityId914":"MGM-920",
+	"activityId914tab":"JK-914",
+	"channelId":"H-100092",
+	"businessId":"H5JFLMLKQ",
+	"bannerContentObj": {
+		"isShowTikets":false,
+		"bannerNum":4,
+		"bannerImg1": "https://d.1qianbao.com/activity/h5/financeConferenceOTP920/static/bannerImgs/jiaxi2.png",
+		"bannerLink1":"https://d.1qianbao.com/activity/h5/financeConference920/index.html?mcId=1535523498567391&anchor=addInterest",
+		"bannerImg2": "https://d.1qianbao.com/activity/h5/financeConferenceOTP920/static/bannerImgs/licai2.png",
+		"bannerLink2":"https://d.1qianbao.com/activity/h5/financeConference920/index.html?anchor=taskTicket",
+		"bannerImg3": "https://d.1qianbao.com/activity/h5/financeConferenceOTP920/static/bannerImgs/daikuan.png",
+		"bannerLink3":"https://d.1qianbao.com/activity/h5/applyLoan914/index.html",
+		"bannerImg4": "https://d.1qianbao.com/activity/h5/financeConferenceOTP920/static/bannerImgs/baoxian.png",
+		"bannerLink4":"https://m.yqb.com/operate/modular/#/?fileNum=2041&embed=1&sceneMode=omp&mcId=1522293783709887"
+	},
+	"otpSucPop": {
+		"new": {
+			"title":"恭喜获得",
+			"content":"新人福利已发放至您账户<br/>赶紧去壹钱包APP使用吧！",
+			"btnTxt":"去使用",
+			"contentPrize":{
+				"contentPrizeNum1":"10",
+			  "contentPrizeName1":"可提现",
+				"contentPrizeNum2":"+9.20",
+			  "contentPrizeName2":"活期加息券"
+				}
+		},
+		"old1": {
+			"content":"您已经是壹钱包的老朋友了<br/>快点分享赚福利吧～",
+			"btnTxt":"去分享赚500元"
+		},
+		"old2": {
+			"title":"恭喜获得",
+			"content":"您已经是壹钱包的老朋友了<br/>快去APP提现吧～",
+			"btnTxt":"去提现",
+			"contentPrize":{
+				"0":"2.1",
+				"1":"1.5",
+				"2":"1.1",
+				"3":"0.3",
+				"4":"0.1",
+				"riskuser": "0.01",
+			  "contentPrizeName":"可提现"
+				}
+		},
+		"getMore": {
+			"content":"哎哟，差一点点就中奖了<br/>感谢您的参与~",
+			"btnTxt":"去壹钱包体验"
+		}
+	},
+	"otpRegBtnTxt":"戳我领钱",
+	"otpPrize":{
+		"prize1Name":"可提现",
+		"prize1Num":"10",
+		"cashNameOld":"现金红包",
+		"prize2Name":"活期加息券",
+		"prize2Num":"+9.20",
+		"sucTip":{
+			"btn":"去使用",
+			"oldbtn":"去提现"
+		}
+	},
+	"guideTitle":"赶紧戳右上角<br/>最高500元超值福利等你来拿!",
+	"rules": {
+		"title": "活动规则",
+		"rulesItems": [
+			"1、 活动时间：即日起至10月31日；",
+			"2、在本活动页面成功注册壹钱包账号的新用户都可获得10元活期抵用券和9.2%活期加息券；",
+			"3、新用户下载壹钱包App，并且用成功注册壹钱包的手机号短信登录壹钱包App，可根据新客指引领取上述卡券，使用规则可在“【我的】-【优惠券】”中查看；",
+			"4、活动期间内用户如出现违规行为（如作弊领取、恶意套现等），壹钱包有权限取消用户活动参与资格不予发放奖励，如奖励已发放，壹钱包有权收回已发放的奖励。"
+		]
+	}
+}

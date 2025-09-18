@@ -1,0 +1,148 @@
+/* reset */
+body,
+div,
+dl,
+dt,
+dd,
+ul,
+ol,
+li,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+pre,
+code,
+form,
+fieldset,
+legend,
+input,
+textarea,
+p,
+blockquote,
+th,
+td,
+hr,
+button,
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section
+  margin 0
+  padding 0
+
+html
+  box-sizing border-box
+
+*
+  &:before
+  &:after
+    box-sizing inherit
+
+img
+  width auto
+  max-width 100%; height auto
+  border 0
+  vertical-align middle
+
+button
+  border 0
+  outline none
+  line-height 1
+
+body
+  font-size 32px
+  font-family "Helvetica Neue", "\9ED1\4F53", SimHei, sans-serif
+  word-wrap break-word
+  -webkit-user-select none
+  -webkit-text-size-adjust 100%
+  -webkit-tap-highlight-color transparent
+  outline 0
+
+li
+  list-style none
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6
+  font-size 100%
+  font-weight 400
+
+table
+  border-collapse collapse
+  border-spacing 0
+
+input
+  border 0
+  background-color transparent
+  outline 0
+
+@svg bb
+  @rect
+    fill var(--color, black)
+    width 100%
+    height 100%
+
+.testSVG
+  width 100px
+  height 100px
+  border 1px solid transparent
+  border-image svg(bb param(--color #3399cc)) 2 2 stretch
+
+.testVW
+  width 100px
+  height 100px
+
+.testAspectRatio
+  position relative
+  aspect-ratio '16:9'
+  &::before
+    content ''
+
+mask-style(zIndex)
+  min-height 100vh
+  position fixed; z-index zIndex; top 0; left 0; right 0; bottom 0
+  background-color rgba(0,0,0,0.85)
+
+.mask
+  mask-style(2)
+
+.popup-mask
+  mask-style(2)
+
+.center
+  position fixed; top 50%; left 50%; transform translate(-50%, -50%)
+
+
+.h5-loading-box
+  position absolute; left 50%; top 50%; z-index 9
+  width 108px; min-width 108px; height 108px; min-height 108px
+  margin-left -54px
+  margin-top -54px
+  overflow hidden
+  border-radius 100%
+  background rgba(0,0,0,0.5)
+  & #svg
+    position absolute; left 50%; top 50%
+    width 84px; min-width 84px; height 84px; min-height 84px
+    margin-left -42px
+    margin-top -42px
+    animation spining 1s linear infinite
+
+@keyframes spining
+  from
+    transform rotate(0)
+  to
+    transform rotate(360deg)

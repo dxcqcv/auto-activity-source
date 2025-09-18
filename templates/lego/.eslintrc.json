@@ -1,0 +1,45 @@
+{
+  
+  "parser": "babel-eslint",
+  
+  "env": { "es6": true,"node":true,   "browser": true }, 
+  "parserOptions": {
+    
+    "ecmaVersion": 2017,
+    "allowImportExportEverywhere": true,
+    "sourceType": "module"
+    
+    ,
+    "ecmaFeatures": {
+      "jsx": true
+    }
+    
+  },
+  
+    
+  "rules": {
+    "jsx-a11y/no-noninteractive-element-interactions": "off",
+    "jsx-a11y/click-events-have-key-events": "off"
+    
+  },
+  
+    
+  "extends": [
+    
+    
+    "plugin:react/recommended",
+    "plugin:prettier/recommended",
+    "plugin:jsx-a11y/recommended"
+    ,
+    
+    "eslint:recommended"
+  ],
+  "plugins":[
+    "import",
+    "prettier"
+    
+    ,
+    "jsx-a11y"
+    
+  ]
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+    <meta name="apple-touch-fullscreen" content="YES">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-touch-fullscreen" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <title id="pageTitle">拉好友，领积分-壹钱包</title>
+
+
+    <script>
+      (function() {
+          var w = window, d = document, de = d.documentElement, cw = 'clientWidth', ae = 'addEventListener', oc = 'orientationchange', rs = 'resize', dl = 'DOMContentLoaded';
+          var fs = 16, mw = de.getAttribute('data-pagewidth') || 750;
+          var as = function() { if (de[cw]) de.style.fontSize = 100*(de[cw]/mw)*16/fs +'px'; };
+          try { fs = parseInt(w.getComputedStyle(de,null).fontSize || 16, 10); } catch(e) {}
+          w[ae] && w[ae]((oc in w?oc:rs), as, false);
+          d[ae] && d[ae](dl, as, false);
+          as();
+      })();
+    </script>
+  </head>
+  <body>
+
+      <img id="Topbg" onclick='return false' src="img/Top_bg.jpg">
+      <img id="QYBicon" onclick='return false' src="img/YQB_icon.png">
+      <div id="cont">
+          <p id="contP1" data-color="">超值商品</p>
+          <p id="contP2" data-color="">1元购 包邮哦</p>
+          <p id="contP3" data-color="">壹钱包新用户尊享</p>
+      </div>
+      <img id="product" onclick='return false' src="img/product.png">
+      <div id="registerMods" class="registerMod paf_register_module" data-bgcolor="">
+        <p id="TPchild1" data-color="">玻璃碗带盖碗</p>
+        <p id="TPchild2" data-color="">市场参考价 49.9 元</p>
+        <p id="TPchild3"><span id="Nowprice" data-color="">现价：</span><span id="Nowpricenum" data-color="">1</span>元</p>
+        <div id="otpControl">
+            <input type="hidden" id="msgId">
+            <input type="hidden" id="serviceCode" value="11223344">
+            <div class="form-inline" id="mobile-control">
+                <label class="form-label"></label>
+                <input class="form-input phone" id="mobile-input" type="text" placeholder="请输入手机号" value="" maxlength="11">
+            </div>
+              <div class="errortips mobilecontrol"></div>
+            <div class="form-inline hidden" id="captcha-control">
+                <label class="form-label"></label>
+                <input class="form-input valCode" id="captcha-input" type="text" placeholder="请输图片校验码">
+                <img class="form-img" id="captcha-image" src="#">
+            </div>
+              <div class="errortips captchacontrol"></div>
+              <div class="form-inline" id="otp-control">
+                <label class="form-label"></label>
+                <input class="form-input valCode" id="otp-input" type="text" placeholder="请输短信验证码">
+                <span id="otpticker" class="ui-btn"></span>
+                <span id="otpgetbtn" class="ui-btn" data-event="获取验证码" data-color="">获取验证码</span>
+            </div>
+              <div class="errortips otpcontrol"></div>
+        </div>
+        <div id="reg" data-bgcolor="" data-color="" data-event="立即领取">立即领取</div>
+        <div class="agree">同意 <a href="https://d.1qianbao.com/youqian/youqian1qianbaouseragreement.html">《壹钱包用户服务协议》</a></div>
+      </div>
+      <div class="cyfs">参与方式</div>
+      <img id="waysinfo" class="wayinfo" onclick='return false' src="img/wayinfo.png">
+      <div id="ruler"><span id="rulertitle" data-color="">活动规则</span><img class="bot1" src="img/bot1.png"></div>
+      <div id="rulerCont">
+        <div id="relerCont1">
+            <p id="ruletitle1" data-color="">使用优惠券流程</p>
+            <pre id="rule1" data-color="">本活动仅限通过本页面注册领取卡券、下载平安壹钱包app并打开——点击“我的“——进入“红包优惠券”——以优惠价格购买卡券指定商品。</pre>
+        </div>
+        <div id="relerCont2">
+            <p id="ruletitle2" data-color="">活动规则</p>
+              <pre id="rule2" data-color="">1.活动时间：2017.09.01-2017.10.30；
+      2.不可与其他优惠同享；
+      3.每个订单限使用一张电子券；
+      4.不兑换、不找零、不退现、仅限单次使用；
+      5.使用电子券的订单，退货时仅退还超过券价值的金额；
+      6.卡券有效期48小时，如遇卡券过期，不予补发；
+      7.卡券仅限指定商品使用；
+      8.客服电话：400-888-0999，服务时间为周一至周日
+      8:00-22:00；
+      9.（此活动仅限壹钱包新用户参与）</pre>
+        </div>
+      </div>
+      <img id="QRcode" onclick='return false' src="img/qrcode.png">
+      <p id="tipbot" data-color="">长按识别二维码下载APP</p>
+      <div id="pafsharmodule" class="paf_share_module hidden" data-shareUrl="" data-shareContent="邀请好友注册，给好友送15元无门槛话费券啦！" data-shareTitle="给好友送15元话费券" data-sharePicUrl="/img/share.png" data-needUid="true" data-share="true">
+          
+      </div>
+      <div class="error">asd</div>
+      <div class="rDialog-mask">
+          <div class="dialogAct">
+              <p>活动已结束</p>
+              <div class="rDialog-titles"></div>
+              <p>下次请早呦</p>
+              <p>更多惊喜就在壹钱包</p>
+              <div class="paf_download_module">立即下载壹钱包</div>
+          </div>
+      </div>
+    <script type="text/javascript" src="https://d.1qianbao.com/uba/webCollection_auto.js?v=201711271816"></script>
+    
+  </body>
+</html>
+

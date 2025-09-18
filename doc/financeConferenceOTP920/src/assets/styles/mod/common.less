@@ -1,0 +1,64 @@
+/* color */
+@red: #F34E63;
+
+body {
+    font-family: PingFangSC-Regular,"Microsoft Yahei",Helvetica Neue,Roboto,SimHei,sans-serif;
+}
+.disableScroll {
+   overflow:hidden !important;
+   position: fixed;
+   top: 0;
+   left: 0;
+   bottom: 0;
+   right: 0;
+}
+.fixed {
+    position: fixed;
+}
+/* 去除点击背景高亮 */
+* {
+    -webkit-touch-callout:none; /*系统默认菜单被禁用*/
+    -webkit-tap-highlight-color: transparent;
+    -moz-tap-highlight-color: transparent;
+}
+*:not(input, textarea) {
+    -webkit-user-select:none; /*webkit浏览器*/
+    -khtml-user-select:none; /*早期浏览器*/
+    -moz-user-select:none;/*火狐*/
+    -ms-user-select:none; /*IE10*/
+    user-select:none;
+}
+.mask {
+    background: rgba(0, 0, 0, 0.6);
+    width: 100%;
+    height: 100%;
+    top: 0px;
+    left: 0px;
+    bottom:0;
+    position:fixed;;
+    z-index: 9;
+}
+.inline-block {
+    display: inline-block !important;
+    vertical-align: middle;
+}
+.get-btn(@h: 0.84rem) {
+    display: block;
+    height: @h;
+    line-height: @h;
+    border-radius: @h / 2;
+    text-align: center;
+}
+.linear-gradient(@start, @end) {
+    filter: progid:DXImageTransform.Microsoft.gradient(startcolorstr=@start,endcolorstr=@end,gradientType=0);
+    -ms-filter: progid:DXImageTransform.Microsoft.gradient(startcolorstr=@start,endcolorstr=@end,gradientType=0);/*IE8*/	
+    background: (@start + @end)/2; /* 一些不支持背景渐变的浏览器 */  
+
+    background: -moz-linear-gradient(top, @start, @end);  
+    background: -webkit-gradient(linear, 0 0, 0 bottom, from(@start), to(@end)); 
+
+    background: -webkit-linear-gradient(top, #000000 0%,#ffffff 100%); 
+    background: -o-linear-gradient(top, @start, @end); 
+    background: -ms-linear-gradient(top, @start 0%, @end 100%);
+    background: linear-gradient(to bottom, @start 0%, @end 100%);
+}

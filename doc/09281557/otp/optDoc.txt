@@ -1,0 +1,221 @@
+拉新——外发OTP注册
+
+名词解释
+1. OMP（One Million Plan）：大型活动项目
+2. MGM（member get member）：外发注册
+3. OTP:一次性密码，临时验证
+
+ 编辑
+UI界面示例
+注册
+
+
+注册图形验证码
+
+
+ 编辑
+逻辑
+1. 用户通过在外发页面中，输入手机号码获取短信验证码的方式注册
+2. 手机号码验证：以1开头的11位数字
+3. 获取短信验证码按钮需要做防重复点击功能，当接口调用成功 resultCode 为 1000 时，开始60s倒计时，否则提示错误信息
+4. 获取短信验证码接口返回1184时需要进行图片验证码验证
+5. 注册接口需要进行反作弊查询，防止机器频繁掉接口
+1) 查询反作弊协议API: `op_query_anti_cheat_policy.*`
+2) 使用反作弊接口返回的 `verifyNo` 和 `fileName` 字段，其中 `fileName` 字段为一个 .js 文件地址，需要加载这个 .js 文件并执行该文件中的函数 antiCheat()，将函数的执行结果作为 `jsResult`、`verifyNo` 作为 `jsToken` 传递给注册接口
+6. 交互或接口错误 toast 或 弹窗提示
+7. UI中的壹钱包用户协议的链接需可点击，链接地址为：`https://d.1qianbao.com/youqian/youqian1qianbaouseragreement.html`
+
+ 编辑
+API接口 编辑
+获取短信验证码
+api: `/mtp-web/h5/op_base_send_sms.json`
+- request:
+
+{
+        mp: "手机号码",
+        clientId: "app内：deviceInfo.token_no; app外：fingerprint 中 result",
+        appId: "tools 中 riskClient()返回值，与风控商定结果",
+        businessId: "根据该值，获取短信模板，由运营/产品提供",
+        captchaToken: "当需要图片验证码时，调用验证图片验证码接口返回的captchaToken" 
+    }
+- response:
+
+{
+        "captchaUrl": "图片验证码URL [1184：当报错需要返回图片验证码时才返回]",
+        "captchaId": "图片验证码的唯一标识 [1184：当报错需要返回图片验证码时才返回]",
+        "msgId": "短信发送凭证 [短信发送成功时返回,对于需验证msgId的接口可以为空, 不应根据其来判断短信是否正常发送，应根据接口返回码来判断短信是否成功发送]",
+        "resultCode": "1000",
+        "resultMsg": "返回结果",
+        "sessionId": "客户端与服务器端的通讯token",
+        "traceNo": "tno" 
+    }
+注：
+    1. 当接口返回“1000”时才触发倒计时 
+    2. 当需要进行图片验证码验证时`resultCode`返回1184，此时返回`captchaUrl`、`captchaId`
+ 编辑
+领取礼包（注册）
+api: `/mtp-web/h5/op_omp_mgm_draw.json`
+- request: 需传入`mp`、`smsCode`、`businessId`、`channelId`、`activityId`、`jsResult`、`jsToken`、`appId`、`clientId`
+
+{
+        "mp": "活动参加人手机号 [手机号]",
+        "smsCode": "短信验证码 [短信验证码]",
+        "businessId": "业务id [业务id]",
+        "referee": "推荐人",
+        "channelId": "渠道ID [H-100015：推广MGM注册活动；H-100016：推广OMP万里通引流注册活动；H-100017：积分联盟-券引流模式用户注册;  点我加息注册渠道: H-100050]",
+        "mcId": "营销MCID",
+        "activityId": "活动ID [活动ID,多个活动id可以通过,号来分割]",
+        "byPosition": "是否根据抽奖位置进行领奖、抽奖 [default false, 为true时将返回中奖位置]",
+        "useQualify": "使用资格 [default false, 为true时将扣除资格]",
+        "jsResult": "js 函数结果",
+        "jsToken": "js token",
+        "captchaToken": "图片验证码token",
+        "appId": "应用编号",
+        "clientId": "移动终端的标识 [只用于数据分析，不影响业务运行。]",
+        "operationType": "操作类型",
+        "sessionId": "会话标识" 
+    }
+- response:
+
+{
+        "uId": "user Id [平安付 uid]",
+        "oldUser": "老注册用户标识 [true-老注册用户；false-新注册用户]",
+        "silentUser": "静默用户标识 [true-静默用户; false-非静默用户]",
+        "position": "权益位置 [理财分会场：A-50元理财券; 生活分会场:  A-2元全场通用券; B-5元全场通用券\nC-50元全场通用券; 其他均为未中奖\n]",
+        "items": [
+           {
+            "prizeNo": " [奖品代码 C：卡券；J：积分；G：体验金；Q：资格 E: 线下券]",
+            "prizeName": " [奖品名称, 卡券名称, 在线下券的情况下表示线下券码]",
+            "prizeValue": " [卡券金额、 积分值， 体验金值, 其中金额的单位为分 ]" 
+            }
+        ],
+        "resultCode": "返回码 ",
+        "resultMsg": "返回结果",
+        "sessionId": "客户端与服务器端的通讯token",
+        "traceNo": "tno" 
+    }
+常用错误码 resultCode：
+    - 1001：参数错误
+    - 1504：领取达上限
+    - 1505：无活动规则
+    - 1506：总限次已满
+    - 1509：领奖失败
+    - 1510：理财老用户
+    - 1520：活动到期
+    - 1521：轮空
+    - 1522：风控拦截
+    - 1233：防攻击校验失败
+    - 1035：短信验证码错误
+    - 1080：短信验证码超时
+    - 1027：短信验证码失败
+ 编辑
+其他相关接口
+- 具体用法请查阅接口文档
+- 获取图片验证码：`/mtp-web/h5/refresh_img_code.json`，返回的 `captchaId` 为：图片验证码的唯一标识,作为 `captchaId` 参数传给验证图片验证码接口
+- 验证图片验证码：`/mtp-web/h5/cma_verify_img_code.json`，返回的 `captchaToken` 为: 图片验证通过凭证,作为 `captchaToken` 参数传递给获取短信验证码接口
+- 查询反作弊协议：`/mtp-web/h5/op_query_anti_cheat_policy.json`，返回的 `fileName` 为一段js文件地址，加载并执行这段js，拿到这段js执行的结果作为`verifyResult`参数，和`verifyNo`一起作为获取短信验证码api的参数，来防刷
+
+ 编辑
+相关代码段
+1. 加载js方法：
+loadScript(url, callback) {
+        let script = document.createElement("script");
+        script.type = "text/javascript";
+        if(typeof(callback) != "undefined"){
+        if (script.readyState) {
+            script.onreadystatechange = function () {
+            if (script.readyState  "loaded" || script.readyState  "complete") {
+                script.onreadystatechange = null;
+                callback();
+            }
+            };
+        } else {
+            script.onload = function () {
+            callback();
+            };
+        }
+        }
+        script.src = url;
+        document.body.appendChild(script);
+        let timer = setTimeout(function() {
+            document.body.removeChild(script);
+        }, 3000);
+    }
+2. 获取clientId
+
+/*app 内*/
+    getDeviceInfo(callback) {
+        this.tools.single().handlerYqbEvent(false, () => {
+            if(this.tools.single().checkAppVersion('5.9.0')) {
+                let deviceInfoStr =  window.YiQianBao.UniversalJSFunction("getDeviceInfoWithSpartaId");
+                let devInfo = JSON.parse(deviceInfoStr).devInfo;
+                devInfo = devInfo ? decodeURIComponent(devInfo) : deviceInfoStr;
+                this.deviceInfo = JSON.parse(devInfo);
+                this.clientId = this.deviceInfo.token_no;
+            } else {
+                let deviceInfoStr =  window.YiQianBao.UniversalJSFunction("getDeviceInfo");
+                this.deviceInfo = JSON.parse(deviceInfoStr);
+                this.clientId = this.deviceInfo.token_no;
+            }
+        });
+    }
+/*app 外*/
+    getFPInfo() {
+        let localRandomString = this.fingerprint.single().randomString();
+        if(!window.localStorage['tme_id']) {
+            window.localStorage['tme_id'] = localRandomString;
+        }
+        if(!window.localStorage['bd_device_id']) {
+            window.localStorage['bd_device_id'] = localRandomString;
+        }
+        let component,
+            allnum = {
+                "key": "tme_id",
+                "value": window.localStorage['tme_id'] || localRandomString
+            };
+        this.fingerprint.single().get((result, components) => {
+            this.clientId = result;
+            component = components;
+            component.splice(15, 2);
+            component.splice(13, 7);
+            component.splice(14, 1);
+            component.splice(1, 1);
+            component.splice(5, 1);
+            component.splice(9, 1);
+            component[component.length] = allnum;
+            for (let i = 0; i < component.length; i++) {
+                this.device[component[i].key] = component[i].value;
+            }
+        });
+    }
+3. 获取appId
+
+this.appId = this.tools.single().riskClient();
+    riskClient() {
+        var ua = navigator.userAgent.toLowerCase();
+        if (/micromessenger/i.test(ua)) {
+            return 'wechat';
+        } else if (/1qianbao/i.test(ua)) {
+            return 'M-100001';
+        } else if (/android/i.test(ua)) {
+            return 'android';
+        } else if (/ucbrowser/i.test(ua)) {
+            return 'uc';
+        }  else if (/mqqbrowser/i.test(ua)) {
+            return 'qq';
+        }  else if (/weibo/i.test(ua)) {
+            return 'weibo';
+        }  else if (/firefox/i.test(ua)) {
+            return 'FF';
+        }  else if (/chrome/i.test(ua)) {
+            return 'chrome';
+        }  else if (/msie/i.test(ua)) {
+            return 'IE';
+        }    else if (/safari/i.test(ua)) {
+            return 'safari';
+        }  else if (/MetaSr/i.test(ua)) {
+            return 'sogo';
+        }   else {
+            return 'h5';
+        }
+    }

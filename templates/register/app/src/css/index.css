@@ -1,0 +1,306 @@
+*{
+  margin: 0;
+  padding: 0;
+  font-family: PingFang-SC,LucidaGrand,"Helvetica Neue",Roboto,"\9ED1\4F53",SimHei,sans-serif;
+  -webkit-text-size-adjust : none ;
+  -moz-text-size-adjust : none ;
+  -ms-text-size-adjust : none ;
+  text-size-adjust : none;
+}
+body{
+    background-color: #e9ecf0;
+}
+input {
+    border: 0;
+    background-color: transparent;
+    outline: 0;
+}
+::-webkit-input-placeholder { 
+    color: rgba(153,153,153,0.50);line-height: .45rem; text-overflow: ellipsis;
+}
+:-moz-placeholder { 
+    color: rgba(153,153,153,0.50);line-height: .45rem !important; text-overflow: ellipsis;
+}
+::-moz-placeholder { 
+    color: rgba(153,153,153,0.50);line-height: .45rem !important; text-overflow: ellipsis;
+} /* for the future */
+:-ms-input-placeholder { 
+    color: rgba(153,153,153,0.50);line-height: .45rem !important; text-overflow: ellipsis;
+}
+#Topbg{
+    width: 7.5rem;
+    position: absolute;
+    z-index: -1;
+}
+#QYBicon{
+    width: 1.5rem;
+    display: block;
+    position: relative;
+    top: .4rem;
+    left: .35rem;
+}
+#contP1{
+    font-size: .6rem;
+    color: #666666;
+    text-align: center;
+}
+#contP2{
+    font-size: .78rem;
+    color: #333333;
+    text-align: center;
+}
+#contP3{
+    font-size: .32rem;
+    color: #4666BF;
+    text-align: center;
+}
+#product{
+    width: 4rem;
+    display: block;
+    margin: .3rem auto 0;
+}
+.registerMod{
+    width: 6.5rem;
+    border: 1px solid #CFD5DB;
+    background-color: #F3F5F8;
+    border-radius: 10px;
+    margin: -.4rem auto 0;
+    /*box-shadow: 0 20px 30px -0.325rem rgba(18, 110, 225, 0.35);*/
+    padding-bottom: .25rem;
+}
+.registerMod p{
+    text-align: center;
+}
+#TPchild1{
+    font-size: .3rem;
+    color: #333333;
+    margin-top: .5rem;
+}
+#TPchild2{
+    font-size: .24rem;
+    color: rgba(153,153,153,0.80);
+    text-decoration: line-through;
+}
+#TPchild3{
+    font-size: .3rem;
+    color: #FE214B;
+}
+#Nowpricenum{
+    font-size: .85rem;
+}
+.hidden { 
+    display: none;
+}
+#otpControl{
+    width: 6.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.form-inline { 
+    border: 1px solid #CFD5DB;
+    width: 5.4rem;
+    height: .8rem; 
+    background: #F3F5F8;
+    position: relative; 
+    font-size: 17px; 
+    color: #333;
+    margin: .1rem auto;
+    border-radius: 5px;
+}
+.form-input { 
+    height: 100%;
+    font-size: .3rem; 
+    padding-left: .25rem;
+    font-family: "Helvetica Neue", "\9ED1\4F53", SimHei, sans-serif;
+}
+.phone{
+    width: 5.1rem;
+}
+
+.form-img,.ui-btn{
+    /*color:  #999999;*/
+    font-size: .3rem;
+    height: .6rem;
+    line-height: .6rem;
+    padding-left: .05rem;
+    display: inline-block;
+    position: absolute;
+    top: .1rem;
+    text-align: center;
+}
+.ui-btn{
+    width: 2rem;
+    right: 0;
+}
+.form-img{
+    width: 1.6rem;
+    right: .2rem;
+}
+.ui-btn{
+    color:  #0185FE;
+    border-left: 1px solid #DEDEDE;
+}
+#reg{
+    width: 5.4rem;
+    height: .8rem;
+    font-size: .35rem;
+    color: #FFFFFF;
+    background-color: #0185FE;
+    border-radius:5px;
+    margin: .15rem auto;
+    font-weight: bold;
+    text-align: center;
+    line-height: .8rem;
+}
+.agree {
+    color: #5B5B5B;
+    font-size: .24rem;
+    margin: .05rem .5rem;
+}
+.agree a{
+    text-decoration: none;
+    color: #009DFF;
+}
+.cyfs{
+    width: 6.9rem;
+    text-align: center;
+    font-size: .32rem;
+    color: #333333;
+    margin: .4rem auto .5rem;
+    padding-bottom: .15rem;
+    border-bottom: 1px solid #CCCCCC;
+    font-weight: bold;
+}
+.wayinfo{
+    width: 6rem;
+    /*margin: 0 auto;*/
+    margin-left: .9rem;
+    display: block;
+}
+#ruler{
+    width: 6.9rem;
+    font-size: .32rem;
+    margin: .55rem auto 0;
+    text-align: center;
+    padding-bottom: .2rem;
+    font-weight: bold;
+    border-bottom: 1px solid #CCCCCC;
+}
+.bot1 {
+    width: .3rem;
+    height: .17rem;
+    position: relative;
+    right: -2.2rem;
+    vertical-align: middle;
+}
+#rulerCont {
+    width: 6.9rem;
+    color:  #888888;
+    margin: .2rem auto 0;
+    padding-bottom: .3rem;
+    line-height: .4rem;
+    border-bottom: 1px solid #CCCCCC;
+}
+#rulerCont pre{
+    width: 6.9rem;
+    white-space: pre-wrap; /*css-3*/ 
+    white-space: -moz-pre-wrap; /*Mozilla,since1999*/ 
+    white-space: -pre-wrap; /*Opera4-6*/ 
+    white-space: -o-pre-wrap; /*Opera7*/ 
+    word-wrap: break-word; /*InternetExplorer5.5+*/ 
+    line-height: .45rem;
+}
+#cont{
+    margin-top: .6rem;
+}
+#rule1,#rule2{
+    font-size: .24rem;
+}
+#relerCont1 p:nth-child(1),#relerCont2 p:nth-child(1){
+    font-size: .32rem;
+    color: #333333;
+}
+#relerCont2 p:nth-child(1){
+    margin-top: .25rem;
+}
+#QRcode{
+    width: 5.5rem;
+    display: block;
+    margin: .3rem auto;
+}
+#tipbot{
+    text-align: center;
+    color: #333333;
+    font-size: .28rem;
+    padding-bottom: .3rem;
+}
+.error {
+    width: 7rem;
+    position: fixed;
+
+    bottom: 5rem;
+    left: .25rem;
+    padding: .2rem 0;
+    color: #fff;
+    background-color: rgba(0,0,0,.74);
+    z-index: 6;
+    text-align: center;
+    border-radius: 3px;
+    font-size: .35rem;
+    display: none;
+}
+/*******************Dialog*******************/
+.rDialog-mask {
+    position: fixed;
+    display: none;
+    left: 0;
+    top:0;
+    width:100%;
+    height:100%;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.dialogAct{
+    width: 6.5rem;
+    background-color: #e9ecf0;
+    border-radius: 5px;
+    color: #333333;
+    margin: 3rem auto 0;
+    padding: .6rem 0 .3rem;
+    text-align: center;
+}
+.dialogAct p:nth-child(1){
+    font-size: .55rem;
+    margin: 0 0 .2rem;
+    font-weight: bold;
+}
+.rDialog-titles{
+    width: 4.8rem;
+    border-top: 1px solid #979797;
+    margin: 0.3rem auto;
+}
+.dialogAct p:nth-child(3),.dialogAct p:nth-child(4){
+    font-size:.36rem;
+    margin: 0 0 .2rem;
+    line-height: .48rem;
+}
+.paf_download_module{
+  width: 5.3rem;
+  height: .8rem;
+  border-radius: 5px;
+  line-height: .8rem;
+  background-color: #0185FE;
+  text-align: center;
+  color: #FFF;
+  font-size: .36rem;
+  margin: 0.7rem auto .2rem;
+}
+/*error*/
+.errortips{
+    width: 5.4rem;
+    display: none;
+    font-size: .24rem;
+    margin: .1rem auto;
+    color: red;
+}

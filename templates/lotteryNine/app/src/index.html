@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+    <meta name="apple-touch-fullscreen" content="YES">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-touch-fullscreen" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <title id="pageTitle">lottery nine</title>
+  </head>
+  <body>
+    <div id="preloading" class="mask">
+      <div class="h5-loading-box">
+        <svg id="svg" viewBox="0 0 84 84" version="1.1" xmlns="http://  www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+          <!-- Generator: Sketch 44.1 (41455) - http://www.bohemiancoding.com/sketch -->
+          <title>Oval 4</title>
+          <desc>Created with Sketch.</desc>
+          <defs></defs>
+          <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+            <g id="Artboard" transform="translate(-18.000000, -11.000000)" fill-rule="nonzero" fill="#FFFFFF">
+              <path d="M39.7930309,16.1728003 C26.4644027,23.4995186 18,37.5081786 18,53 C18,76.1959595 36.8040405,95 60,95 C83.1959595,95 102,76.1959595 102,53 C102,29.8040405 83.1959595,11 60,11 L60,23 C76.5685425,23 90,36.4314575 90,53 C90,69.5685425 76.5685425,83 60,83 C43.4314575,83 30,69.5685425 30,53 C30,41.9295278 36.0435595,31.9273844 45.5736163,26.6887326 L39.7930309,16.1728003 Z"
+                id="Oval-4"></path>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div id="app" style="display: none">
+      <section id="bgColors" relative class="wrapper" ref="bgColors">
+        <div class="toast" v-show="toastShow">{{ toastWords }}</div>
+        <!-- <transition name="opacityShow"> -->
+          <div v-show="showMask"  class="mask">
+            <div v-show="showStatus" class="status_img">
+              <img v-show="statusBegin" src="img/popup_notbegian.png" alt="">
+              <img v-show="statusEnd" src="img/popup_end.png" alt="">
+            </div>
+
+            <div v-show="showResultLink || showResultWithoutLink ">
+              <div v-for="i in 1">
+                <img  v-show="showMask"  class="ribbon ribbonOne" src="img/bigBlue.png" alt="" ref="ribbon">
+                <img  v-show="showMask"  class="ribbon ribbonTwo" src="img/bottomYellow.png" alt="" ref="ribbon">
+                <img  v-show="showMask"  class="ribbon ribbonThree" src="img/leftGreen.png" alt="" ref="ribbon">
+                <img  v-show="showMask"  class="ribbon ribbonFour" src="img/leftPurple.png" alt="" ref="ribbon">
+                <img  v-show="showMask"  class="ribbon ribbonFive" src="img/lefYellow.png" alt="" ref="ribbon">
+                <img  v-show="showMask"  class="ribbon ribbonSix" src="img/littleBlue.png" alt="" ref="ribbon">
+                <img  v-show="showMask"  class="ribbon ribbonSeven" src="img/littlePink.png" alt="" ref="ribbon">
+                <img  v-show="showMask"  class="ribbon ribbonEight" src="img/littlePurple.png" alt="" ref="ribbon">
+                <img  v-show="showMask"  class="ribbon ribbonNine" src="img/midBlue.png" alt="" ref="ribbon">
+                <img   v-show="showMask" class="ribbon ribbonTen" src="img/midPurple.png" alt="" ref="ribbon">
+                <img  v-show="showMask"  class="ribbon ribbonEleven" src="img/rightBlue.png" alt="" ref="ribbon">
+                <img  v-show="showMask"  class="ribbon ribbonTwelve" src="img/rightGreen.png" alt="" ref="ribbon">
+                <img  v-show="showMask"  class="ribbon ribbonThirteen" src="img/rightPurple.png" alt="" ref="ribbon">
+                <img  v-show="showMask"  class="ribbon ribbonFourteen" src="img/rightYellow.png" alt="" ref="ribbon">
+                <img  v-show="showMask"  class="ribbon ribbonFifteen" src="img/topYellow.png" alt="" ref="ribbon">
+                <img  v-show="showMask"  class="ribbon ribbonSixteen" src="img/littlePink.png" alt="" ref="ribbon">
+                <img  v-show="showMask"  class="ribbon ribbonSeventeen" src="img/littlePink.png" alt="" ref="ribbon">
+                <img  v-show="showMask"  class="ribbon ribbonEighteen" src="img/midPurple.png" alt="" ref="ribbon">
+
+              </div>
+              <div class="result_title"><img id="congratulation" src="img/result_title.png" class="result_title_pic"></div>
+              <div class="result_content">
+                <div class="result_img"><img :src="resultSrc" class="originPrize"></div>
+                <p class="result_words">{{ resultWords }}</p>
+              </div>
+            </div>
+
+            <div v-show="showResultLink || showStatus" relative class="result_btn" @touchStart="handleResultBtnStart" @touchEnd="handleResultBtnEnd"><img src="img/result_button_normal.png" v-show="!isResultBtnDown" resultBtn><img src="img/result_button_selected.png" v-show="isResultBtnDown" resultBtn>
+              <p v-show="showResultLink" class="result_btn_words" ref="linkResultBtn">{{ resultLinkWords }}</p>
+              <p v-show="showStatus" class="result_btn_words"  ref="noLinkResultBtn">再逛逛</p>
+            </div>
+            <p @touchStart="handleCloseBtn" v-show="showResultLink" class="result_btn_close">关闭</p>
+            <div @touchStart="handleCloseBtn" class="result_btn_close_without_link" v-show="showResultWithoutLink" >关闭</div>
+          </div>
+        <!-- </transition> -->
+        <div class="container" >
+          <div class="background"><img id="bgImg" src="img/main_bg.jpg" class="bg_wrap" ref="bgImg"></div>
+          <div class="wheel_wrapper">
+            <div class="wheel_inner "><img id="wheelImg" data-wheelShow="" src="img/mian_title_wheel3.png" class="wheel_img spin_wheel" ref="wheelImg"></div>
+          </div>
+          <p class="title"><span id="titleFirst" data-color="" class="title_first" ref="titleFirst">1000000</span><span id="titleSecond" class="title_second" data-color="" ref="titleSecond">积分天天送</span></p>
+          <p id="subtitle" class="subtitle">今日抽奖机会还有<span id="subtitleTimes" class="subtitle_times">{{ !!isActivityID ? integralChance : freeChance | initNum }}</span>次</p>
+          <ul class="prize_wrapper">
+            <li :class="{prize_hover: prizeTo ===0}" class="prizeA" prizeInner>
+              <i id="prizeASpecific" class="specificPrize" ref="prizeASpecific"></i>
+              <div class="prize_pic">
+                <img id="prizeA" src="img/points_8.png" alt="" prizeImg data-show="big" data-words="获得 8 积分"  ref="prizeA">
+                <p id="prizeAwords" data-color="" class="prizeWords" ref="prizeAwords">积分</p>
+              </div>
+            </li>
+            <li :class="{prize_hover: prizeTo ===1}" class="prizeB" prizeInner>
+              <i id="prizeBSpecific" class="specificPrize" ref="prizeBSpecific"></i>
+              <div class="prize_pic">
+                <img id="prizeB" src="img/points_18.png" alt="" prizeImg  data-show="big" data-words="获得 18 积分" ref="prizeB">
+                <p id="prizeBwords" data-color="" class="prizeWords" ref="prizeBwords">积分</p>
+              </div>
+            </li>
+            <li :class="{prize_hover: prizeTo ===2}" class="prizeC" prizeInner>
+              <i id="prizeCSpecific" class="specificPrize" ref="prizeCSpecific"></i>
+              <div class="prize_pic">
+                <img id="prizeC" src="img/OnceAgain.png" alt="" prizeImg data-show="free" data-words="再抽一次" ref="prizeC">
+                <p id="prizeCwords" data-color="" class="prizeWords" ref="prizeCwords">再抽一次</p>
+              </div>
+            </li>
+            <li :class="{prize_hover: prizeTo ===3}" class="prizeD" prizeInner>
+              <i id="prizeDSpecific" class="specificPrize" ref="prizeDSpecific"></i>
+              <div class="prize_pic">
+                <img id="prizeD" src="img/points_18.png" alt="" prizeImg  data-show="big" data-words="获得 18 积分" ref="prizeD">
+                <p id="prizeDwords" data-color="" class="prizeWords" ref="prizeDwords">积分</p>
+              </div>
+            </li>
+            <li :class="{prize_hover: prizeTo ===9}" class="prizeE" prizeInner>
+              <i id="prizeESpecific" class="specificPrize" ref="prizeESpecific"></i>
+              <div class="prize_pic">
+                <img id="prizeE" src="img/thanks.png" alt="" prizeImg  data-show="toast" data-words="没抽中，别灰心。送你个么么哒～" ref="prizeE">
+                <p id="prizeEwords" data-color="" class="prizeWords" ref="prizeEwords">谢谢参与</p>
+              </div>
+            </li>
+
+            <li id="lotteryBtn" class="startBtn" relative @touchStart="startLottery"  data-event="" ref="lotteryBtn">
+              <img id="normalBtn" src="img/mian_button_normal.png" alt="" class="normal_btn" v-show="!isDown">
+              <img id="selectedBtn" src="img/mian_button_selected.png" alt="" class="selected_btn" v-show="isDown">
+              <p id="btnWords" class="btn_words" :class="{btn_words_down:isDown}" data-activityid="" data-freeactivityid="" data-otherapplogin=""  data-integral="10" data-appsharecode="" data-link="http://www.bing.com" data-linkwords="立即分享" ref="btnWords">10积分抽奖</p>
+              <p class="bonus_words" :class='{bonus_words_down:isDown}'>可用积分
+                <span id="totalIntegral">{{ totalIntegral | formatNum }}</span>
+              </p>
+
+            </li>
+            <li :class="{prize_hover: prizeTo ===4}" class="prizeF" prizeInner>
+              <i id="prizeFSpecific" class="specificPrize" ref="prizeFSpecific"></i>
+              <div class="prize_pic">
+                <img id="prizeF" src="img/points_8.png" alt="" prizeImg   data-show="big" data-words="获得 8 积分" ref="prizeF">
+                <p id="prizeFwords" data-color="" class="prizeWords" ref="prizeFwords">积分</p>
+              </div>
+            </li>
+            <li :class="{prize_hover: prizeTo ===8}" class="prizeG" prizeInner>
+              <i id="prizeGSpecific" class="specificPrize" ref="prizeGSpecific"></i>
+              <div class="prize_pic">
+                <img id="prizeG" src="img/points_58.png" alt="" prizeImg  data-show="big" data-words="获得 58 积分" ref="prizeG">
+                <p id="prizeGwords" data-color="" class="prizeWords" ref="prizeGwords">积分</p>
+              </div>
+            </li>
+            <li :class="{prize_hover: prizeTo ===7}" class="prizeH" prizeInner>
+              <i id="prizeHSpecific" class="specificPrize" ref="prizeHSpecific"></i>
+              <div class="prize_pic">
+                <img id="prizeH" src="img/points_12.png" alt="" prizeImg  data-show="big" data-words="获得 12 积分" ref="prizeH">
+                <p id="prizeHwords" data-color="" class="prizeWords" ref="prizeHwords">积分</p>
+              </div>
+            </li>
+            <li :class="{prize_hover: prizeTo ===6}" class="prizeI" prizeInner>
+              <i id="prizeISpecific" class="specificPrize" ref="prizeISpecific"></i>
+              <div class="prize_pic">
+                <img id="prizeI" src="img/thanks.png" alt="" prizeImg  data-show="toast" data-words="没抽中，别灰心。送你个么么哒～" ref="prizeI">
+                <p id="prizeIwords" data-color="" class="prizeWords" ref="prizeIwords">谢谢参与</p>
+              </div>
+            </li>
+            <li :class="{prize_hover: prizeTo ===5}" class="prizeJ" prizeInner>
+              <i id="prizeJSpecific" class="specificPrize" ref="prizeJSpecific"></i>
+              <div class="prize_pic">
+                <img id="prizeJ" src="img/iPhone8.png" alt="" prizeImg data-show="big" data-words="获得  iPhone8 手机" ref="prizeJ">
+                <p id="prizeJwords" data-color="" class="prizeWords" ref="prizeJwords">iPhone8</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="rules_wrapper" @click="toggleRules">
+          <p :class="{rules_open:rulesShow}" class="rules_title">活动规则<i class="rules_title_arrow" ref="rulesTitleArrow"></i></p>
+          <!-- <transition name="opacityShow"> -->
+            <pre id="rulesWords" v-show="rulesShow" class="rules_contents" ref="rulesWords"></pre>
+          <!-- </transition> -->
+        </div>
+      </section>
+    </div>
+    <script type="text/javascript" src="https://d.1qianbao.com/uba/webCollection_auto.js?v=201712251000"></script>
+
+  </body>
+</html>
+

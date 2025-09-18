@@ -1,0 +1,18 @@
+{
+  "extends": [
+    "tslint:recommended", 
+    "tslint-react",
+    "tslint-plugin-prettier",
+    "tslint-config-prettier"],
+  "rules": {
+    "prettier": true
+  },
+  "linterOptions": {
+    "exclude": [
+      "app/dist/**/*.js",
+      "app/log/**/*.js",
+      "node_modules/**/*.ts",
+      "coverage/lcov-report/*.js"
+    ]
+  }
+}
